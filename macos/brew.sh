@@ -79,6 +79,7 @@ gh extension install --force github/gh-stack
 
 CASKS=(
   android-cli
+  antigravity-cli
   appcleaner
   bruno
   chatgpt
