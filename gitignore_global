@@ -77,3 +77,5 @@ cscope.po.out
 
 # Gcc Patch
 *.gcno
+
+**/.claude/settings.local.json
