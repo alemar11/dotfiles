@@ -34,6 +34,7 @@ PACKAGES=(
   aria2
   asc
   bat
+  blacktop/tap/ipsw
   btop
   cloc
   cmake
