@@ -31,6 +31,7 @@ echo "🔐 Trusting alemar11/tap..."
 brew trust alemar11/tap
 
 PACKAGES=(
+  alemar11/tap/mangapy
   aria2
   asc
   bat
