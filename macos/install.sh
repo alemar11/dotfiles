@@ -45,23 +45,42 @@ confirm() {
   [[ "$answer" =~ ^[Yy]([Ee][Ss])?$ ]]
 }
 
+FAILED_STEPS=()
+
+# Run a step, record a failure, and keep going so one broken step
+# (e.g. a single cask download) does not skip the rest of the setup.
+run_step() {
+  local name="$1"
+  shift
+  if ! "$@"; then
+    echo "⚠️ Step failed: $name"
+    FAILED_STEPS+=("$name")
+  fi
+}
+
 echo "Installing software"
-bash "./macos/brew.sh"
-bash "./macos/mise.sh"
+run_step "brew.sh" bash "./macos/brew.sh"
+run_step "mise.sh" bash "./macos/mise.sh"
 echo "Done."
 
 echo "Configuring macOS defaults."
-bash "./macos/defaults.sh"
+run_step "defaults.sh" bash "./macos/defaults.sh"
 echo "Done. Note that some of these changes require a logout/restart to take effect."
 
 if [[ "$link_dotfiles" == true ]] || confirm "Symlink dotfiles into your home directory (./dotfiles.sh install)?"; then
-  ./dotfiles.sh install
+  run_step "dotfiles.sh install" ./dotfiles.sh install
 else
   echo "Skipped dotfiles symlinks. Run './dotfiles.sh install' later if needed."
 fi
 
 if [[ "$copy_xcode" == true ]] || confirm "Copy Xcode key bindings and breakpoints (./macos/xcode/copy.sh)?"; then
-  bash "./macos/xcode/copy.sh"
+  run_step "xcode/copy.sh" bash "./macos/xcode/copy.sh"
 else
   echo "Skipped Xcode configuration. Run './macos/xcode/copy.sh' later if needed."
+fi
+
+if (( ${#FAILED_STEPS[@]} > 0 )); then
+  echo "❌ Some steps failed:"
+  printf ' - %s\n' "${FAILED_STEPS[@]}"
+  exit 1
 fi
