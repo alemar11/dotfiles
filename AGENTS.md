@@ -72,6 +72,7 @@ Guidance for coding agents working in this repository.
 ## Architecture notes
 - Uses symlinks to map repo files to expected home directory locations.
 - `dotfiles.sh` manages symlinks via the `DOTFILES` array.
+- Repository skills live in `.agents/skills/`; `.claude/skills` is a symlink to it so Claude Code discovers the same skills.
 - `zshrc` derives `DOTFILES` from the `~/.zshrc` symlink target, with fallback to `~/Developer/dotfiles`.
 
 ## Maintenance notes
