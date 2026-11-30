@@ -270,6 +270,10 @@ def values_equivalent(script_value: Any, truth_value: Any) -> bool:
     if s_type in {"int", "float"} and t_type in {"int", "float"}:
         return float(s_value) == float(t_value)
 
+    # `defaults write -bool true` can be stored as integer 1 (and vice versa).
+    if {s_type, t_type} == {"bool", "int"}:
+        return int(s_value) == int(t_value)
+
     return False
 
 
@@ -382,6 +386,10 @@ def build_write_command(domain: str, key: str, value: Any) -> str:
     if isinstance(value, float):
         return f"defaults write {domain_q} {key_q} -float {format(value, '.17g')}"
     if isinstance(value, str):
+        if HOME_DIR in value:
+            # Keep commands machine-independent: emit ${HOME} in a double-quoted string.
+            escaped = re.sub(r'(["\\$`])', r"\\\1", value).replace(HOME_DIR, "${HOME}")
+            return f'defaults write {domain_q} {key_q} -string "{escaped}"'
         return f"defaults write {domain_q} {key_q} -string {shlex.quote(value)}"
     raise ValueError("unsupported command value type")
 
@@ -424,7 +432,7 @@ def parse_defaults_script(path: Path) -> Dict[Tuple[str, str], Dict[str, Any]]:
             continue
 
         try:
-            tokens = shlex.split(stripped, posix=True)
+            tokens = shlex.split(stripped, comments=True, posix=True)
         except ValueError:
             continue
 
@@ -497,6 +505,7 @@ def main() -> int:
     top_priority: List[Dict[str, Any]] = []
     volatile_root: List[Dict[str, Any]] = []
     other_root: List[Dict[str, Any]] = []
+    absent_declared: List[Dict[str, Any]] = []
     nested_changes: List[Dict[str, Any]] = []
     mismatches: List[Dict[str, Any]] = []
     volatile_mismatches: List[Dict[str, Any]] = []
@@ -619,6 +628,21 @@ def main() -> int:
                         top_priority.append(item)
                     else:
                         other_root.append(item)
+                elif kind == "REMOVED" and baseline_val is not None:
+                    # Declared keys that disappeared are reported in the absent section.
+                    item = {
+                        "domain": domain,
+                        "key": key,
+                        "kind": kind,
+                        "old": baseline_val[1],
+                        "new": "",
+                        "in_script": (domain, key) in declared,
+                        "supported_for_proposal": False,
+                    }
+                    if is_volatile_key(domain, key):
+                        volatile_root.append(item)
+                    elif not item["in_script"]:
+                        other_root.append(item)
             else:
                 nested += 1
                 nested_changes.append(
@@ -666,6 +690,25 @@ def main() -> int:
                             "key": key,
                             "truth": truth_canon,
                             "truth_value": truth_value,
+                        }
+                    )
+
+        declared_here = sorted(key for (d, key) in declared if d == domain)
+        current_keys = set(current_obj) if isinstance(current_obj, dict) else set()
+        if declared_here and not current_keys:
+            notes.append(
+                f"{domain}: exported no keys although defaults.sh sets {len(declared_here)}; "
+                "the domain may be sandboxed or unreadable from this process (sandboxed apps need Full Disk Access for the terminal)"
+            )
+        else:
+            for key in declared_here:
+                if key not in current_keys:
+                    absent_declared.append(
+                        {
+                            "domain": domain,
+                            "key": key,
+                            "line": declared[(domain, key)]["line"],
+                            "script": declared[(domain, key)]["canonical"],
                         }
                     )
 
@@ -813,6 +856,15 @@ def main() -> int:
             commands.append(build_write_command(item["domain"], item["key"], item["truth_value"]))
     print()
 
+    print("## defaults.sh Keys Not Set on This Machine")
+    if not absent_declared:
+        print("- None")
+    else:
+        print("- The machine has no value for these keys (often: reset to the macOS default). Decide whether defaults.sh should keep or drop each one.")
+        for item in sorted(absent_declared, key=lambda x: (x["domain"], x["key"])):
+            print(f"- `{item['domain']} {item['key']}` line {item['line']}: defaults.sh={item['script']} current=<unset>")
+    print()
+
     print("## Suggested Root Keys Missing From defaults.sh")
     if not missing:
         print("- No meaningful missing root-level scalar keys found.")
@@ -845,7 +897,7 @@ def main() -> int:
         for note in notes:
             print(f"- {note}")
 
-    actionable = bool(mismatches or missing)
+    actionable = bool(mismatches or missing or absent_declared)
     if had_error:
         return 1
     if actionable:

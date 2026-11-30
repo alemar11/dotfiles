@@ -29,7 +29,10 @@ only and are not proposal candidates by default.
 - `Volatile Root Keys (Informational)`
 - `Nested Changes (Informational)`
 - `defaults.sh Keys With Mismatched Values`
+- `defaults.sh Keys Not Set on This Machine`
 - `Suggested Root Keys Missing From defaults.sh`
+- `Notes` (a domain that exports no keys while `defaults.sh` sets some is
+  usually sandboxed; grant the terminal Full Disk Access and re-run)
 
 5. Propose edits to `macos/defaults.sh` to the user.
 - Do not auto-edit without confirmation.
@@ -70,7 +73,8 @@ only and are not proposal candidates by default.
 ## Exit codes
 
 `defaults-audit-sync.sh` exits `0` when nothing is actionable, `2` when it found
-mismatches or suggested keys (a normal result, not a failure), and `1` on error.
+mismatches, declared keys not set on the machine, or suggested keys (a normal
+result, not a failure), and `1` on error.
 
 ## Cache
 
