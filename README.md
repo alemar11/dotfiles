@@ -30,7 +30,7 @@ To install only the tools configured in `mise/config.toml`:
 
 # Interactive Steps and Permissions
 
-- The macOS defaults script may request administrator privileges (e.g., to change visibility of `/Volumes`). Be ready to enter your password when prompted.
+- The macOS defaults script never prompts for a password. Unhiding `/Volumes` needs `sudo`: it runs only when sudo credentials are already cached (run `sudo -v` first) and is skipped with a warning otherwise.
 - If Xcode Command Line Tools are not installed, `brew.sh` may require them. You can install them with `xcode-select --install`.
 
 # Xcode configuration
