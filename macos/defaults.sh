@@ -126,6 +126,8 @@ defaults write com.apple.dt.Xcode DVTTextEditorTrimTrailingWhitespace -bool true
 defaults write com.apple.dt.Xcode DVTTextEditorTrimWhitespaceOnlyLines -bool true
 # Show line numbers
 defaults write com.apple.dt.Xcode DVTTextShowLineNumbers -bool true
+# Use Vi key bindings in the editor
+defaults write com.apple.dt.Xcode KeyBindingsMode -string "Vi"
 # Show all scope guides
 defaults write com.apple.dt.Xcode DVTTextScopeGuidesDisplayStyle -string "All"
 # Set custom colorscheme
@@ -144,7 +146,7 @@ defaults write com.apple.dock magnification -bool true
 # Put the dock on bottom
 defaults write com.apple.dock orientation -string "bottom"
 # Enable autohide
-defaults write com.apple.dock autohide -bool false
+defaults write com.apple.dock autohide -bool true
 # Show indicator lights for open applications in the Dock
 defaults write com.apple.dock show-process-indicators -bool true
 # Make Dock icons of hidden applications translucent
@@ -162,11 +164,19 @@ defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
 # Group windows by application
 defaults write com.apple.dock "expose-group-apps" -bool true
 
+# Hot corners (modifier 0 = no key required)
+# Bottom left: put display to sleep
+defaults write com.apple.dock wvous-bl-corner -int 10
+defaults write com.apple.dock wvous-bl-modifier -int 0
+# Bottom right: Quick Note
+defaults write com.apple.dock wvous-br-corner -int 14
+defaults write com.apple.dock wvous-br-modifier -int 0
+
 # Stage Manager
 # https://gist.github.com/GreyAsteroid/c73028e447d716b02063b0870c12c6be
 
-# Enable stage manager
-defaults write com.apple.WindowManager GloballyEnabled -bool true
+# Disable stage manager
+defaults write com.apple.WindowManager GloballyEnabled -bool false
 # "Hide recent Apps"
 defaults write com.apple.WindowManager AutoHide -bool false
 # Click desktop to reveal it
