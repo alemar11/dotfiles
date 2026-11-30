@@ -48,6 +48,7 @@ PACKAGES=(
   git
   git-lfs
   hyperfine
+  ipatool
   jq
   lazydocker
   lazygit
