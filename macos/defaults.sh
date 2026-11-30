@@ -58,6 +58,8 @@ defaults write com.apple.menuextra.battery ShowPercent -bool true
 defaults write NSGlobalDomain AppleInterfaceStyle -string "Dark"
 # Enable key repeats
 defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
+# Liquid Glass transparency (Appearance slider, macOS 27+)
+defaults write NSGlobalDomain NSGlassTintAmount -float 0.5
 
 ### OpenAI
 
@@ -74,6 +76,11 @@ defaults write NSGlobalDomain AppleShowAllExtensions -bool true
 defaults write com.apple.finder ShowPathbar -bool true
 # Don't show hard drives on desktop
 defaults write com.apple.finder ShowHardDrivesOnDesktop -bool false
+# Use column view by default
+defaults write com.apple.finder FXPreferredViewStyle -string "clmv"
+# Open new windows on the Desktop
+defaults write com.apple.finder NewWindowTarget -string "PfDe"
+defaults write com.apple.finder NewWindowTargetPath -string "file://${HOME}/Desktop/"
 # Disable the warning when changing a file extension
 defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
 # Avoid creating .DS_Store files on network or USB volumes
@@ -95,6 +102,9 @@ fi
 defaults write -g com.apple.mouse.scaling 1.2
 # Set trackpad speed
 defaults write -g com.apple.trackpad.scaling 1.2
+# Enable tap to click (built-in and Bluetooth trackpads)
+defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
+defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
 # Disable natural scroll
 defaults write -g com.apple.swipescrolldirection -bool false
 # Enable right click, use "OneButton" to revert it

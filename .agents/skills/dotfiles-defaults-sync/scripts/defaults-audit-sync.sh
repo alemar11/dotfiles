@@ -344,7 +344,8 @@ def parse_script_value(rest: List[str]) -> Tuple[Any, str]:
         except ValueError:
             return None, "unsupported"
     if flag == "-string":
-        return raw, "string"
+        # defaults.sh may use $HOME / ${HOME} to stay machine-independent.
+        return raw.replace("${HOME}", HOME_DIR).replace("$HOME", HOME_DIR), "string"
 
     if flag.startswith("-"):
         return None, "unsupported"
