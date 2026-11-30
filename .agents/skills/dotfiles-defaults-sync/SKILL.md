@@ -25,6 +25,7 @@ only and are not proposal candidates by default.
 
 4. Review report sections in order:
 - `Top Priority: Changed/Added Root Keys`
+- `Other Changed Root Keys (Informational)`
 - `Volatile Root Keys (Informational)`
 - `Nested Changes (Informational)`
 - `defaults.sh Keys With Mismatched Values`
@@ -52,13 +53,24 @@ only and are not proposal candidates by default.
 - Prioritize changed or added root keys first.
 - List volatile root keys separately as informational only.
 - Never treat volatile keys as proposal candidates by default.
-- Propose missing keys only for root-level scalar values.
+- Propose missing keys only for root-level scalar values on the known-preference
+  allowlist (`MEANINGFUL_KEY_PATTERNS` in `scripts/defaults-audit-sync.sh`).
+- Root keys that changed but are not on the allowlist are informational; promote
+  one only by adding a pattern to the allowlist when the user confirms it is a
+  real preference.
+- Never propose machine-specific values (paths under `/Users/` or the home
+  directory); the audit already excludes them.
 - Do not attempt to include all nested keys from plist domains.
 - Do not update cache unless `--update-cache` is explicitly requested.
 - Never edit `macos/defaults.sh` until the user approves each individual change.
 - Never add proposed key/value entries until the user approves each individual proposal.
 - Keep `macos/defaults.sh` organized by section and insert new keys in the appropriate section.
 - If no suitable section exists for a new approved key, create one with a clear header and add the key there.
+
+## Exit codes
+
+`defaults-audit-sync.sh` exits `0` when nothing is actionable, `2` when it found
+mismatches or suggested keys (a normal result, not a failure), and `1` on error.
 
 ## Cache
 
@@ -74,5 +86,6 @@ only and are not proposal candidates by default.
 
 - The skill may update its own files to fix bugs or improve flow descriptions.
 - Keep self-updates scoped to the skill package (`SKILL.md`, `agents/openai.yaml`, `scripts/*`).
+- Keep the known-preference allowlist updated when the user confirms a new real preference.
 - Keep the volatile key-pattern list updated when new volatile defaults are discovered during audits.
 - Do not auto-change workflow behavior that edits `macos/defaults.sh`; keep one-by-one user approval requirements intact.

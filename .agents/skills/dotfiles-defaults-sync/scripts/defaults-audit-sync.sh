@@ -84,6 +84,8 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
+# Allowlist of known user preferences. Only these keys (plus keys already in
+# defaults.sh) are proposed; other root drift is listed as informational.
 MEANINGFUL_KEY_PATTERNS: Dict[str, Tuple[str, ...]] = {
     "NSGlobalDomain": (
         r"^AppleInterfaceStyle$",
@@ -121,6 +123,7 @@ MEANINGFUL_KEY_PATTERNS: Dict[str, Tuple[str, ...]] = {
         r"^DVTTextIndentWidth$",
         r"^DVTTextPageGuideLocation$",
         r"^ShowBuildOperationDuration$",
+        r"^KeyBindingsMode$",
         r"^DVTTextEditorTrimTrailingWhitespace$",
         r"^DVTTextEditorTrimWhitespaceOnlyLines$",
         r"^DVTTextShowLineNumbers$",
@@ -140,6 +143,7 @@ MEANINGFUL_KEY_PATTERNS: Dict[str, Tuple[str, ...]] = {
         r"^showhidden$",
         r"^show-recents$",
         r"^expose-group-apps$",
+        r"^wvous-(?:tl|tr|bl|br)-(?:corner|modifier)$",
     ),
     "com.apple.WindowManager": (
         r"^EnableTiledWindowMargins$",
@@ -402,6 +406,13 @@ def is_volatile_key(domain: str, key: str) -> bool:
     return any(re.search(pattern, key) for pattern in patterns)
 
 
+HOME_DIR = str(Path.home())
+
+
+def is_machine_specific(value: Any) -> bool:
+    return isinstance(value, str) and (value.startswith("/Users/") or HOME_DIR in value)
+
+
 def parse_defaults_script(path: Path) -> Dict[Tuple[str, str], Dict[str, Any]]:
     declared: Dict[Tuple[str, str], Dict[str, Any]] = {}
     lines = path.read_text().splitlines()
@@ -484,6 +495,7 @@ def main() -> int:
     summary: List[Dict[str, Any]] = []
     top_priority: List[Dict[str, Any]] = []
     volatile_root: List[Dict[str, Any]] = []
+    other_root: List[Dict[str, Any]] = []
     nested_changes: List[Dict[str, Any]] = []
     mismatches: List[Dict[str, Any]] = []
     volatile_mismatches: List[Dict[str, Any]] = []
@@ -491,7 +503,6 @@ def main() -> int:
     commands: List[str] = []
     notes: List[str] = []
 
-    changed_root_keys = set()
     had_error = False
 
     for domain in domains:
@@ -585,11 +596,13 @@ def main() -> int:
 
                 if kind in {"CHANGED", "ADDED"} and current_val is not None:
                     truth_value = current_val[0]
-                    supported_for_proposal = is_supported_proposal_type(truth_value)
-                    volatile = is_volatile_key(domain, key)
-                    if supported_for_proposal and not volatile:
-                        changed_root_keys.add((domain, key))
                     in_script = (domain, key) in declared
+                    supported_for_proposal = (
+                        is_supported_proposal_type(truth_value)
+                        and not is_machine_specific(truth_value)
+                    )
+                    volatile = is_volatile_key(domain, key)
+                    known = in_script or is_meaningful_key(domain, key)
                     item = {
                         "domain": domain,
                         "key": key,
@@ -601,8 +614,10 @@ def main() -> int:
                     }
                     if volatile:
                         volatile_root.append(item)
-                    else:
+                    elif known:
                         top_priority.append(item)
+                    else:
+                        other_root.append(item)
             else:
                 nested += 1
                 nested_changes.append(
@@ -639,7 +654,11 @@ def main() -> int:
                     else:
                         mismatches.append(item)
             else:
-                if not is_volatile_key(domain, key) and (k in changed_root_keys or is_meaningful_key(domain, key)):
+                if (
+                    not is_volatile_key(domain, key)
+                    and is_meaningful_key(domain, key)
+                    and not is_machine_specific(truth_value)
+                ):
                     missing.append(
                         {
                             "domain": domain,
@@ -708,7 +727,7 @@ def main() -> int:
                     f"proposal_supported={'yes' if item['supported_for_proposal'] else 'no'}"
                 )
 
-        print("### Not Mapped in defaults.sh (Review for Addition)")
+        print("### Known Preferences Not Mapped in defaults.sh (Review for Addition)")
         if not unmapped_priority:
             print("- None")
         else:
@@ -717,6 +736,15 @@ def main() -> int:
                     f"- `{item['domain']} {item['key']}` ({item['kind']}): old={item['old']} new={item['new']} "
                     f"proposal_supported={'yes' if item['supported_for_proposal'] else 'no'}"
                 )
+    print()
+
+    print("## Other Changed Root Keys (Informational)")
+    if not other_root:
+        print("- None")
+    else:
+        print("- Not on the known-preference allowlist; not proposed. Add a pattern to MEANINGFUL_KEY_PATTERNS if one is a real preference.")
+        for item in sorted(other_root, key=lambda x: (x["domain"], x["key"])):
+            print(f"- `{item['domain']} {item['key']}` ({item['kind']}): old={item['old']} new={item['new']}")
     print()
 
     print("## Volatile Root Keys (Informational)")
