@@ -20,6 +20,8 @@ In the *macos* folder there are scripts to install Homebrew packages, mise-manag
 ./macos/install.sh
 ```
 
+At the end it asks whether to symlink the dotfiles (`./dotfiles.sh install`) and copy the Xcode configuration (`./macos/xcode/copy.sh`); both default to no. Pass `--link-dotfiles` and/or `--copy-xcode` to run them without prompting. Without a terminal, they are skipped unless their flag is passed.
+
 To install only the tools configured in `mise/config.toml`:
 
 ```
