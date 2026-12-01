@@ -78,4 +78,6 @@ cscope.po.out
 # Gcc Patch
 *.gcno
 
+# Claude Code
 **/.claude/settings.local.json
+**/.claude/worktrees/
