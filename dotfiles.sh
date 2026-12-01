@@ -26,6 +26,7 @@ DOTFILES=(
   "lldbinit-Xcode:.lldbinit-Xcode:file"
   "mise/config.toml:.config/mise/config.toml:file"
   "nvim:.config/nvim:folder"
+  "rex:.config/rex:folder"
   "starship.toml:.config/starship.toml:file"
   "yazi:.config/yazi:folder"
   "zsh:.zsh:folder"

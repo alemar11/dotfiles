@@ -53,6 +53,7 @@ Guidance for coding agents working in this repository.
 - `gitignore_global` - global gitignore patterns
 - `nvim/` - Neovim 0.12+ Lua config using built-in `vim.pack` with nvim-lspconfig, Mason, nvim-treesitter, mini.nvim, and friendly-snippets; individual plugin configs live under `nvim/lua/plugins/`, with mini.nvim modules under `mini/`, linked with `./dotfiles.sh install nvim`
 - `lldbinit`, `lldbinit-Xcode` - LLDB debugger configuration
+- `rex/` - Rex Lua config (`init.lua`, `lazygit-click.lua`), linked to `~/.config/rex` with `./dotfiles.sh install rex`; Rex has no Homebrew cask and is installed manually, a documented exception to the tracked-config rule
 
 ## Common commands
 

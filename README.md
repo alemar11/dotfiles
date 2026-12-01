@@ -157,3 +157,17 @@ More info can be found here:
 - [Connecting to Github with ssh](https://help.github.com/en/articles/connecting-to-github-with-ssh)
 - [Generating a new ssh key and adding it to the ssh agent](https://help.github.com/en/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
 - [Managing multiple github SSH keys on mac](https://samwize.com/2022/04/06/managing-multiple-github-ssh-keys-on-mac/)
+
+## Rex
+
+The Rex configuration lives in `rex/` and adds a floating lazygit layer for the
+selected pane's directory (`cmd+g`) and a clear-terminal shortcut (`cmd+r`).
+Rex has no Homebrew cask, so install the app manually, then link its
+configuration:
+
+```sh
+./dotfiles.sh install rex
+```
+
+App preferences (themes, fonts, sidebar) are stored by Rex in macOS defaults
+and are not tracked here.
