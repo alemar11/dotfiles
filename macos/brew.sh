@@ -61,6 +61,7 @@ PACKAGES=(
   pandoc
   pi-coding-agent
   ripgrep
+  rizin
   shellcheck
   starship
   swift-format
