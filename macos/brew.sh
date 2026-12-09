@@ -53,6 +53,7 @@ PACKAGES=(
   jq
   lazydocker
   lazygit
+  libpq
   mise
   mkcert
   mole
