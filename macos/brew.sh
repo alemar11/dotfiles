@@ -61,6 +61,7 @@ PACKAGES=(
   nginx
   pandoc
   pi-coding-agent
+  rea
   ripgrep
   rizin
   shellcheck
