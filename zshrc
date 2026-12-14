@@ -42,9 +42,6 @@ for file in ~/.zsh/*.zsh(N); do
 done
 export PATH="$HOME/.local/bin:$PATH"
 
-# T3 Code CLI (wrapper written by the t3-code app into ~/.t3/bin)
-export PATH="$HOME/.t3/bin:$PATH"
-
 # Android SDK
 export ANDROID_HOME="$HOME/Library/Android/sdk"
 export PATH="$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools"
