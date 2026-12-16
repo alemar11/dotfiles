@@ -53,7 +53,6 @@ PACKAGES=(
   jq
   lazydocker
   lazygit
-  libpq
   livekit-cli
   mise
   mkcert
