@@ -44,6 +44,7 @@ PACKAGES=(
   fastfetch
   fd
   ffmpeg
+  firebase-cli
   fzf
   gh
   git
@@ -53,6 +54,7 @@ PACKAGES=(
   lazydocker
   lazygit
   libpq
+  livekit-cli
   mise
   mkcert
   mole
@@ -60,6 +62,7 @@ PACKAGES=(
   nginx
   pandoc
   pi-coding-agent
+  playwright-cli
   rea
   ripgrep
   rizin
