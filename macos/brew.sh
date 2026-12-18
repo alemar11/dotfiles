@@ -88,6 +88,7 @@ CASKS=(
   android-cli
   antigravity-cli
   appcleaner
+  blender
   bruno
   chatgpt
   claude
@@ -97,6 +98,7 @@ CASKS=(
   font-fira-code-nerd-font
   google-chrome
   ghostty@tip
+  godot
   hopper-disassembler
   iina
   ngrok
@@ -106,6 +108,7 @@ CASKS=(
   proxyman
   sketch
   t3-code@nightly
+  tablepro
   tailscale-app
   tcp-viewer
   tower
