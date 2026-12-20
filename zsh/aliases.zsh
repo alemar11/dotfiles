@@ -6,9 +6,9 @@ alias ..='cd ..'
 
 # Listing and display aliases for interactive shells
 if [[ -o interactive ]]; then
-  alias ls=eza
+  alias ls='eza -a'
   alias l=ls
-  alias ll='ls -la'
+  alias ll='ls -l'
   alias lt='ls -s modified'
   alias cat=bat
 fi
