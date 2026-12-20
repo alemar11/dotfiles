@@ -53,6 +53,7 @@ PACKAGES=(
   lazygit
   livekit-cli
   mactop
+  mattt/tap/mdexclude
   mise
   mole
   nginx
