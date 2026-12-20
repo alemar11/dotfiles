@@ -66,16 +66,16 @@ alias ssha='find ~/.ssh/ -type f -exec grep -l "PRIVATE" {} \; | xargs ssh-add &
 alias sysup='sudo softwareupdate -i -a'
 
 # Homebrew
-# Casks installed once by macos/brew.sh and then updated manually or in-app.
-BU_SKIP_CASKS=(ghostty@tip hopper-disassembler t3-code@nightly)
-
 bu() {
-  echo "⬆️ Updating Homebrew and upgrading packages..."
+  echo "⬆️ Updating Homebrew and upgrading formulae and selected casks..."
   brew update &&
     brew upgrade --formula --yes || return
 
-  local -a casks=(${(f)"$(brew outdated --cask --quiet)"})
-  casks=(${casks:|BU_SKIP_CASKS})
+  # Only upgrade CLI tools and Fira Code Nerd Font.
+  local -a allowed_casks=(android-cli antigravity-cli claude-code@latest codex font-fira-code-nerd-font ngrok)
+  local -a casks
+  casks=(${(f)"$(brew outdated --cask --quiet)"}) || return
+  casks=(${casks:*allowed_casks})
   if (( ${#casks} )); then
     brew upgrade --cask --yes "${casks[@]}" || return
   fi
