@@ -39,12 +39,6 @@ alias gwip='git add -A && git commit --no-verify -m "--wip-- [skip ci]"'
 # Lazygit and Lazydocker
 alias lzd='lazydocker'
 
-# Codex
-alias cx='codex --yolo'
-
-# Claude Code
-alias ccx='claude --dangerously-skip-permissions'
-
 alias ff='fastfetch'
 
 # Simulators
