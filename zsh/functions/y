@@ -1,10 +1,13 @@
 # Launch Yazi and switch to its last directory on exit.
+emulate -L zsh
 local tmp cwd
-tmp="$(mktemp -t "yazi-cwd.XXXXXX")" || return
-
-command yazi "$@" --cwd-file="$tmp"
-
-IFS= read -r -d '' cwd < "$tmp"
-[[ "$cwd" != "$PWD" && -d "$cwd" ]] && builtin cd -- "$cwd"
-
-command rm -f -- "$tmp"
+tmp=$(mktemp "${TMPDIR:-/tmp}/yazi-cwd.XXXXXXXX") || return
+{
+  command yazi "$@" --cwd-file="$tmp" || return
+  cwd=$(<"$tmp") || return
+  if [[ -n $cwd && $cwd != $PWD ]]; then
+    builtin cd -- "$cwd"
+  fi
+} always {
+  command rm -f -- "$tmp"
+}

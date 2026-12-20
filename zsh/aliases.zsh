@@ -6,47 +6,50 @@ alias ..='cd ..'
 
 # Listing and display aliases for interactive shells
 if [[ -o interactive ]]; then
-  alias ls='eza -a'
+  if (( $+commands[eza] )); then
+    alias ls='eza -a'
+    alias lt='ls -s modified'
+  else
+    alias ls='ls -a'
+    alias lt='ls -tr'
+  fi
   alias l=ls
   alias ll='ls -l'
-  alias lt='ls -s modified'
-  alias cat=bat
+  if (( $+commands[bat] )); then
+    alias cat=bat
+  fi
 fi
 
-alias cpwd='pwd | pbcopy' #copy working directory
+alias cpwd='pwd | pbcopy' # Copy the working directory
 alias cpdir=cpwd
 
-#Processes
-alias tu='top -o cpu' # processes sorted by CPU
-alias tm='top -o vsize' # processes sorted by Memory
+# Processes
+alias tu='top -o cpu' # Processes sorted by CPU
+alias tm='top -o vsize' # Processes sorted by memory
 
 # Git
 alias g='git'
 alias ga='git add .'
 alias gb='git branch -a'
 alias gc='git commit -v'
-alias gca="git commit -v -a"
+alias gca='git commit -v -a'
 alias gcb='git checkout -b'
 alias gd='git branch -d'
 alias gD='git branch -D'
 alias gf='git fetch'
 alias gl='git log --graph --decorate --all'
-alias gm="git mergetool"
+alias gm='git mergetool'
 alias gp='git push'
 alias gs='git status'
 alias gwip='git add -A && git commit --no-verify -m "--wip-- [skip ci]"'
 
-# Lazygit and Lazydocker
+# Lazydocker
 alias lzd='lazydocker'
 
 alias ff='fastfetch'
 
 # Simulators
-
-## Directory
 alias sim='cd ~/Library/Developer/CoreSimulator'
-
-## List
 alias sim-list='xcrun simctl list --json'
 
 # Recursively delete `.DS_Store` files
@@ -59,7 +62,7 @@ alias speedtest='networkquality'
 # Python is managed globally by mise.
 alias py='python'
 
-## SSH
+# SSH
 alias ssha='find ~/.ssh/ -type f -exec grep -l "PRIVATE" {} \; | xargs ssh-add &> /dev/null'
 
 # Update commands

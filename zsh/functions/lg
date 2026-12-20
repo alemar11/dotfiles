@@ -1,10 +1,15 @@
-# LazyGit can write a target directory on exit so the shell follows it:
-# https://github.com/jesseduffield/lazygit?tab=readme-ov-file#changing-directory-on-exit
-export LAZYGIT_NEW_DIR_FILE="$HOME/.lazygit/newdir"
-
-lazygit "$@"
-
-if [[ -f "$LAZYGIT_NEW_DIR_FILE" ]]; then
-  cd -- "$(cat "$LAZYGIT_NEW_DIR_FILE")"
-  rm -f -- "$LAZYGIT_NEW_DIR_FILE" > /dev/null
-fi
+# Let LazyGit pass its final directory back to this shell.
+emulate -L zsh
+local tmpdir cwd
+tmpdir=$(mktemp -d "${TMPDIR:-/tmp}/lazygit.XXXXXXXX") || return
+local newdir="$tmpdir/newdir"
+{
+  LAZYGIT_NEW_DIR_FILE="$newdir" command lazygit "$@" || return
+  if [[ -s $newdir ]]; then
+    cwd=$(<"$newdir") || return
+    builtin cd -- "$cwd"
+  fi
+} always {
+  command rm -f -- "$newdir"
+  command rmdir -- "$tmpdir"
+}

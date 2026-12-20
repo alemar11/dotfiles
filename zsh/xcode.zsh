@@ -2,13 +2,13 @@
 alias xcdd='rm -rf ~/Library/Developer/Xcode/DerivedData/*'
 alias xcp='xcode-select --print-path'
 alias xcsel='sudo xcode-select --switch'
-#alias xc='xed .'
 
 # original author: @subdigital
 # source: http://gist.github.com/subdigital/5420709
 # Open the first Xcode entrypoint (workspace, project, playground, or Package.swift)
 # in the given app. Usage: _xcode_open <app> [dir]
 function _xcode_open {
+  emulate -L zsh
   local app_name=$1 dir=${2:-.}
   local -a xcode_proj
   xcode_proj=($dir/*.{xcworkspace,xcodeproj,playground}(N))
@@ -39,28 +39,23 @@ function xcb { _xcode_open "Xcode-beta" "$@" }
 #  - the special version name "default" refers to the "default" Xcode.app with no suffix
 function xcv {
   emulate -L zsh
-  if [[ $# == 0 ]]; then
-    echo "xcv: error: no option or argument given" >&2
-    echo "xcv: see 'xcv -h' for help" >&2
-    return 1
-  elif [[ $1 == "-p" ]]; then
-    xcode_print_active_version
-    return
-  elif [[ $1 == "-l" ]]; then
-    xcode_list_versions
-    return
-  elif [[ $1 == "-L" ]]; then
-    xcode_list_versions short
-    return
-  elif [[ $1 == "-h" ]]; then
-    xcode_print_xcv_usage
-    return 0
-  elif [[ $1 == -* && $1 != "-" ]]; then
-    echo "xcv: error: unrecognized option: $1" >&2
-    echo "xcv: see 'xcv -h' for help" >&2
-    return 1
-  fi
-  # Main case: "xcv <version>" to select a version
+  case $1 in
+    -p) xcode_print_active_version; return ;;
+    -l) xcode_list_versions; return ;;
+    -L) xcode_list_versions short; return ;;
+    -h) xcode_print_xcv_usage; return ;;
+    '')
+      print -ru2 -- "xcv: error: no option or argument given"
+      print -ru2 -- "xcv: see 'xcv -h' for help"
+      return 1
+      ;;
+    -?*)
+      print -ru2 -- "xcv: error: unrecognized option: $1"
+      print -ru2 -- "xcv: see 'xcv -h' for help"
+      return 1
+      ;;
+  esac
+
   local version=$1 app
   local -A xcode_versions
   xcode_locate_versions
@@ -70,12 +65,12 @@ function xcv {
   fi
   app="${xcode_versions[$version]}"
   echo "selecting Xcode $version: $app"
-  xcsel "$app"
+  sudo xcode-select --switch "$app"
 }
 
 function xcode_print_xcv_usage {
-  cat << EOF >&2
-Usage: 
+  command cat <<'EOF' >&2
+Usage:
   xcv <version>
   xcv [options]
 
@@ -95,7 +90,6 @@ function xcode_parse_versioned_file {
   local basename=${file:t}
   local dir=${file:h}
   local parent=${dir:t}
-  #echo "parent=$parent basename=$basename verstr=$verstr ver=$ver" >&2
   local verstr
   if [[ $parent == Xcode* ]]; then
     if [[ $basename == "Xcode.app" ]]; then
@@ -103,35 +97,38 @@ function xcode_parse_versioned_file {
       verstr=$parent
     else
       # Both file and parent dir are versioned. Reject.
-      return 1;
+      return 1
     fi
   elif [[ $basename == Xcode*.app ]]; then
     # "Xcode-<version>.app" format
     verstr=${basename:r}
   else
     # Invalid naming pattern
-    return 1;
+    return 1
   fi
 
+  # Ignore unrelated apps such as Xcodes.app.
+  [[ $verstr == Xcode || $verstr == Xcode[-[:space:]0-9]* ]] || return 1
   local ver=${verstr#Xcode}
   ver=${ver#[- ]}
   if [[ -z $ver ]]; then
     # Unversioned "default" installation location
     ver="default"
   fi
-  print -- "$ver"
+  print -r -- "$ver"
 }
 
 # Print the active version, using xcv's notion of versions
 function xcode_print_active_version {
   emulate -L zsh
   local -A xcode_versions
-  local versions version active_path
+  local -a versions
+  local version active_path
   xcode_locate_versions
-  active_path=$(xcode-select -p)
+  active_path=$(xcode-select -p) || return
   active_path=${active_path%%/Contents/Developer*}
   versions=(${(kni)xcode_versions})
-  for version ($versions); do
+  for version in "${versions[@]}"; do
     if [[ "${xcode_versions[$version]}" == $active_path ]]; then
       printf "%s (%s)\n" $version $active_path
       return
@@ -146,17 +143,14 @@ function xcode_print_active_version {
 # Caller should local-ize $xcode_versions with `local -A xcode_versions`
 function xcode_locate_versions {
   emulate -L zsh
-  local -a app_dirs
-  local app_dir apps app xcode_ver
+  local -a app_dirs apps
+  local app_dir app xcode_ver
   # In increasing precedence order:
   app_dirs=(/Applications $HOME/Applications)
-  for app_dir ($app_dirs); do
+  for app_dir in "${app_dirs[@]}"; do
     apps=( $app_dir/Xcode*.app(N) $app_dir/Xcode*/Xcode.app(N) )
-    for app ($apps); do
-      xcode_ver=$(xcode_parse_versioned_file "$app")
-      if [[ $? != 0 ]]; then
-        continue
-      fi
+    for app in "${apps[@]}"; do
+      xcode_ver=$(xcode_parse_versioned_file "$app") || continue
       xcode_versions[$xcode_ver]=$app
     done
   done
@@ -166,17 +160,18 @@ function xcode_list_versions {
   emulate -L zsh
   local -A xcode_versions
   xcode_locate_versions
-  local width=1 width_i versions do_short=0
+  local -a versions
+  local width=1 version do_short=0
   if [[ $1 == "short" ]]; then
     do_short=1
   fi
   versions=(${(kni)xcode_versions})
-  for version ($versions); do
+  for version in "${versions[@]}"; do
     if (( $#version > width )); then
-      width=$#version;
+      width=$#version
     fi
   done
-  for version ($versions); do
+  for version in "${versions[@]}"; do
     if [[ $do_short == 1 ]]; then
       printf "%s\n" $version
     else
