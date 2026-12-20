@@ -19,7 +19,7 @@ Guidance for coding agents working in this repository.
 
 ### macOS setup
 - `macos/install.sh` runs `brew.sh`, `mise.sh`, and `defaults.sh`, then optionally `./dotfiles.sh install` and `macos/xcode/copy.sh` (prompted, default no; `--link-dotfiles` / `--copy-xcode` opt in without prompting). A failing step does not stop later steps; failures are summarized and the script exits 1.
-- `macos/brew.sh` installs Homebrew packages and casks (includes `shellcheck`).
+- `macos/brew.sh` installs Homebrew packages and casks (including `shellcheck`) and Mac App Store apps via `mas`.
 - For Homebrew list additions, do not add a generic tap list; use default Homebrew package/cask names when they resolve from default taps, and use fully qualified third-party tokens only after verifying Homebrew can resolve them without a separate tap step.
 - `macos/defaults.sh` applies macOS preferences.
 - Document each preference in `macos/defaults.sh` next to its command. Include the intended value and the settings path when available.

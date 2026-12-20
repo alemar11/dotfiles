@@ -53,6 +53,7 @@ PACKAGES=(
   lazygit
   livekit-cli
   mactop
+  mas
   mattt/tap/mdexclude
   mise
   mole
@@ -99,6 +100,7 @@ CASKS=(
   openusage
   orbstack
   proxyman
+  sf-symbols
   sketch
   tablepro
   tailscale-app
@@ -109,7 +111,7 @@ CASKS=(
 )
 
 echo "🍺 Installing cask apps..."
-FAILED_CASKS=()
+FAILED_APPS=()
 
 # Install casks individually so one broken download does not block the rest.
 for cask in "${CASKS[@]}"; do
@@ -117,16 +119,36 @@ for cask in "${CASKS[@]}"; do
   # /Applications instead of failing with "there is already an App" conflicts.
   if ! brew install --cask --adopt "$cask"; then
     echo "⚠️ Failed to install cask: $cask"
-    FAILED_CASKS+=("$cask")
+    FAILED_APPS+=("$cask")
+  fi
+done
+
+APP_STORE_IDS=(
+  1388020431 # DevCleaner
+  732710998  # Enpass
+  1153157709 # Speedtest
+  747648890  # Telegram
+  899247664  # TestFlight
+  425424353  # The Unarchiver
+  1450874784 # Transporter
+  310633997  # WhatsApp
+)
+
+echo "📦 Installing Mac App Store apps..."
+# Let mas skip installed apps and continue after individual download failures.
+for app_id in "${APP_STORE_IDS[@]}"; do
+  if ! sudo "$(command -v mas)" install "$app_id"; then
+    echo "⚠️ Failed to install App Store ID: $app_id"
+    FAILED_APPS+=("App Store ID $app_id")
   fi
 done
 
 echo "🧼 Cleaning up..."
 brew cleanup -s
 
-if (( ${#FAILED_CASKS[@]} > 0 )); then
-  echo "❌ Some casks failed to install:"
-  printf ' - %s\n' "${FAILED_CASKS[@]}"
+if (( ${#FAILED_APPS[@]} > 0 )); then
+  echo "❌ Some apps failed to install:"
+  printf ' - %s\n' "${FAILED_APPS[@]}"
   exit 1
 fi
 

@@ -31,6 +31,7 @@ To install only the tools configured in `mise/config.toml`:
 # Interactive Steps and Permissions
 
 - The macOS defaults script never prompts for a password. Unhiding `/Volumes` needs `sudo`: it runs only when sudo credentials are already cached (run `sudo -v` first) and is skipped with a warning otherwise.
+- Before setup, sign in to the Mac App Store with the Apple Account that owns the apps listed in `macos/brew.sh`. Homebrew installs SF Symbols and `mas`, which downloads the App Store apps. Installation may prompt for an administrator password.
 - If Xcode Command Line Tools are not installed, `brew.sh` may require them. You can install them with `xcode-select --install`.
 
 # Xcode configuration
