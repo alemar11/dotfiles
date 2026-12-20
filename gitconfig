@@ -4,10 +4,10 @@
 [http]
   sslVerify = true
 [core]
-  editor = nvim
+  editor = vim
   excludesfile = ~/.gitignore_global
 [merge]
-  tool = nvimdiff
+  tool = vimdiff
 [init]
   defaultBranch = main
   templateDir = ~/.git_template
@@ -38,3 +38,9 @@
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = false
+[credential "https://github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential

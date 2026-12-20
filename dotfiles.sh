@@ -9,9 +9,6 @@ set -euo pipefail
 #   - folder: Link entire folder to ~/.target
 DOTFILES=(
   "bat:.config/bat:folder"
-  "btop/btop.conf:.config/btop/btop.conf:file"
-  "btop/themes/dotfiles-dark.theme:.config/btop/themes/dotfiles-dark.theme:file"
-  "btop/themes/dotfiles-light.theme:.config/btop/themes/dotfiles-light.theme:file"
   "curlrc:.curlrc:file"
   "fastfetch:.config/fastfetch:folder"
   "git_template:.git_template:folder"
@@ -24,8 +21,8 @@ DOTFILES=(
   "lldb_helpers:.lldb_helpers:folder"
   "lldbinit:.lldbinit:file"
   "lldbinit-Xcode:.lldbinit-Xcode:file"
+  "mactop/theme.json:.mactop/theme.json:file"
   "mise/config.toml:.config/mise/config.toml:file"
-  "nvim:.config/nvim:folder"
   "rex:.config/rex:folder"
   "starship.toml:.config/starship.toml:file"
   "yazi:.config/yazi:folder"
@@ -498,7 +495,7 @@ usage() {
   echo "  $0                              # Interactive menu (TTY only)"
   echo "  $0 install [source]"
   echo "  $0 {remove|clean} [--yes] [source]"
-  echo "  $0 install nvim                 # Only link the Neovim configuration"
+  echo "  $0 install yazi                 # Only link the Yazi configuration"
   echo ""
   echo "Commands:"
   echo "  install - Create symlinks for all dotfiles"

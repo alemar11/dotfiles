@@ -13,7 +13,6 @@ if [[ -o interactive ]]; then
   alias cat=bat
 fi
 
-alias vim='nvim'
 alias cpwd='pwd | pbcopy' #copy working directory
 alias cpdir=cpwd
 

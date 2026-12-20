@@ -36,7 +36,6 @@ PACKAGES=(
   asc
   bat
   blacktop/tap/ipsw
-  btop
   cloc
   cmake
   cocoapods
@@ -48,16 +47,14 @@ PACKAGES=(
   fzf
   gh
   git
-  git-lfs
   hyperfine
   jq
   lazydocker
   lazygit
   livekit-cli
+  mactop
   mise
-  mkcert
   mole
-  neovim
   nginx
   pandoc
   pi-coding-agent
@@ -69,13 +66,12 @@ PACKAGES=(
   starship
   swift-format
   tree
-  tree-sitter-cli
-  vapor
   watchman
   yazi
   yt-dlp
   zoxide
   wget
+  xcodes
 )
 echo "🍺 Installing brew packages..."
 brew install "${PACKAGES[@]}"
@@ -90,30 +86,23 @@ CASKS=(
   appcleaner
   blender
   bruno
-  chatgpt
-  claude
   claude-code@latest
   codex
-  datagrip
   font-fira-code-nerd-font
   google-chrome
-  ghostty@tip
   godot
   hopper-disassembler
   iina
   ngrok
-  netnewswire
   openusage
   orbstack
   proxyman
   sketch
-  t3-code@nightly
   tablepro
   tailscale-app
   tcp-viewer
   tower
   visual-studio-code
-  xcodes
   xcodes-app
 )
 

@@ -1,5 +1,5 @@
 # Default editor
-export EDITOR='nvim'
+export EDITOR='vim'
 
 # Default language: Italian
 export LANG=it_IT.UTF-8

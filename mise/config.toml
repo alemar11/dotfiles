@@ -1,9 +1,7 @@
 [tools]
-bun = "latest"
 go = "latest"
 node = "latest"
 python = "latest"
-pnpm = "latest"
 rust = "latest"
 uv = "latest"
 ruby = "latest"

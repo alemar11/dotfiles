@@ -34,7 +34,7 @@ Guidance for coding agents working in this repository.
 ### Shell configuration
 - `zshrc` sources all `zsh/*.zsh` files.
 - `zsh/` contains modular configuration:
-  - `aliases.zsh` - shell aliases (`vim` → `nvim`; `ls`/`l`/`ll`/`lt` use `eza`)
+  - `aliases.zsh` - shell aliases (`ls`/`l`/`ll`/`lt` use `eza`)
   - `colors.zsh` - Starship-aligned `LS_COLORS` / `EZA_COLORS`
   - `completion.zsh` - completion settings
   - `history.zsh` - history options
@@ -51,7 +51,6 @@ Guidance for coding agents working in this repository.
 ### Other configurations
 - `gitconfig` - Git configuration
 - `gitignore_global` - global gitignore patterns
-- `nvim/` - Neovim 0.12+ Lua config using built-in `vim.pack` with nvim-lspconfig, Mason, nvim-treesitter, mini.nvim, and friendly-snippets; individual plugin configs live under `nvim/lua/plugins/`, with mini.nvim modules under `mini/`, linked with `./dotfiles.sh install nvim`
 - `lldbinit`, `lldbinit-Xcode` - LLDB debugger configuration
 - `rex/` - Rex Lua config (`init.lua`, `lazygit-click.lua`), linked to `~/.config/rex` with `./dotfiles.sh install rex`; Rex has no Homebrew cask and is installed manually, a documented exception to the tracked-config rule
 
@@ -77,4 +76,4 @@ Guidance for coding agents working in this repository.
 - `zshrc` derives `DOTFILES` from the `~/.zshrc` symlink target, with fallback to `~/Developer/dotfiles`.
 
 ## Maintenance notes
-- For terminal theming in this repo, Starship's palette is the source of truth; keep Ghostty's ANSI palette, any custom Neovim theme, `eza`/`LS_COLORS`/`EZA_COLORS`, and custom prompt helpers aligned to it rather than the reverse.
+- For terminal theming in this repo, Starship's palette is the source of truth; keep Ghostty's ANSI palette, `eza`/`LS_COLORS`/`EZA_COLORS`, and custom prompt helpers aligned to it rather than the reverse.

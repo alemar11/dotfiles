@@ -3,13 +3,13 @@
 ratio = [0, 4, 3]
 show_hidden = true
 
-# Open text files in Neovim and use macOS handlers for previews/documents.
+# Open text files in Vim and use macOS handlers for previews/documents.
 [opener]
 xcode = [
   { run = "xed %s", orphan = true, for = "macos", desc = "Xcode" },
 ]
 edit = [
-  { run = "nvim %s", block = true, for = "macos", desc = "Neovim" },
+  { run = "vim %s", block = true, for = "macos", desc = "Vim" },
 ]
 open = [
   { run = "open %s", orphan = true, for = "macos", desc = "Open" },

@@ -61,11 +61,6 @@ defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
 # Liquid Glass transparency (Appearance slider, macOS 27+)
 defaults write NSGlobalDomain NSGlassTintAmount -float 0.5
 
-### OpenAI
-
-# Allow ChatGPT Computer Use to interact with normally blocked apps and sensitive system UI
-defaults write -g ComputerUseAllowForbiddenTargets -bool true
-
 ### Finder
 
 # Show hidden files by default
