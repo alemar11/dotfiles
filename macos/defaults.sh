@@ -39,44 +39,43 @@ safari_defaults_write() {
 # https://github.com/ctreffs/xcode-defaults
 # https://macos-defaults.com/xcode/showbuildoperationduration.html
 
-# - Your terminal needs full disk access
-# - .plist files are usually located here ~/Library/Preferences but you can read/write app specific settings using "default read -app APPNAME"
+# Some preferences require Full Disk Access for the terminal app.
+# Inspect a saved value with `defaults read DOMAIN KEY`.
 
-### HouseKeeping
+### Preparation
 
-# Close any open System Preferences panes, to prevent them from overriding
-# settings we’re about to change
+# Quit System Settings so it cannot overwrite these changes.
 osascript -e 'tell application "System Settings" to quit' 2>/dev/null \
   || osascript -e 'tell application "System Preferences" to quit' 2>/dev/null \
   || true
 
 ### General Preferences
 
-# Show Battery Percentage
+# System Settings → Menu Bar → Battery → Battery Options → Show Percentage — On
 defaults write com.apple.menuextra.battery ShowPercent -bool true
-# Dark UI
+# System Settings → Appearance → Dark
 defaults write NSGlobalDomain AppleInterfaceStyle -string "Dark"
-# Enable key repeats
+# Repeat held keys instead of opening the accent menu.
 defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
-# Liquid Glass transparency (Appearance slider, macOS 27+)
+# System Settings → Appearance → Liquid Glass — set the tint amount to 0.5 (macOS 27+).
 defaults write NSGlobalDomain NSGlassTintAmount -float 0.5
 
 ### Finder
 
-# Show hidden files by default
+# Show hidden files by default. Toggle visibility with Command-Shift-Period.
 defaults write com.apple.finder AppleShowAllFiles -bool true
-# Show all file extensions
+# Finder → Settings → Advanced → Show all filename extensions — On
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true
-# Show Path Bar in Finder
+# Finder → View → Show Path Bar
 defaults write com.apple.finder ShowPathbar -bool true
-# Don't show hard drives on desktop
+# Finder → Settings → General → Show these items on the desktop → Hard disks — Off
 defaults write com.apple.finder ShowHardDrivesOnDesktop -bool false
-# Use column view by default
+# Use Columns as the default view (Finder → View → as Columns).
 defaults write com.apple.finder FXPreferredViewStyle -string "clmv"
-# Open new windows on the Desktop
+# Finder → Settings → General → New Finder windows show → Desktop
 defaults write com.apple.finder NewWindowTarget -string "PfDe"
 defaults write com.apple.finder NewWindowTargetPath -string "file://${HOME}/Desktop/"
-# Disable the warning when changing a file extension
+# Finder → Settings → Advanced → Show warning before changing an extension — Off
 defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
 # Avoid creating .DS_Store files on network or USB volumes
 defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
@@ -92,101 +91,101 @@ else
   echo "⚠️ Skipping /Volumes visibility change (sudo requires password)."
 fi
 
-### Mouse and Trackpad
-# Set mouse speed
+### System Settings → Mouse and Trackpad
+# Mouse → Point & Click → Tracking speed — 1.2
 defaults write -g com.apple.mouse.scaling 1.2
-# Set trackpad speed
+# Trackpad → Point & Click → Tracking speed — 1.2
 defaults write -g com.apple.trackpad.scaling 1.2
-# Enable tap to click (built-in and Bluetooth trackpads)
+# Trackpad → Point & Click → Tap to click — On for built-in and Bluetooth trackpads
 defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
-# Disable natural scroll
+# Mouse → Natural scrolling — Off (shared with Trackpad → Scroll & Zoom)
 defaults write -g com.apple.swipescrolldirection -bool false
-# Enable right click, use "OneButton" to revert it
+# Mouse → Point & Click → Secondary click → Click Right Side
 defaults write com.apple.driver.AppleBluetoothMultitouch.mouse MouseButtonMode TwoButton
 
 ### Safari & WebKit
 
-# Show the full URL in the address bar (note: this still hides the scheme)
+# Safari → Settings → Advanced → Show full website address — On
 safari_defaults_write ShowFullURLInSmartSearchField -bool true
-# Set Safari’s home page to `about:blank` for faster loading
+# Safari → Settings → General → Homepage — about:blank
 safari_defaults_write HomePage -string "about:blank"
-# Enable the Develop menu and the Web Inspector in Safari
+# Safari → Settings → Advanced → Show features for web developers — On
 safari_defaults_write IncludeDevelopMenu -bool true
 safari_defaults_write WebKitDeveloperExtrasEnabledPreferenceKey -bool true
 safari_defaults_write com.apple.Safari.ContentPageGroupIdentifier.WebKit2DeveloperExtrasEnabled -bool true
 
-### Xcode
+### Xcode → Settings
 
-# Use 2 spaces for indentation
+# Text Editing → Indentation — set tab width and indent width to 2 spaces.
 defaults write com.apple.dt.Xcode DVTTextIndentTabWidth -int 2
 defaults write com.apple.dt.Xcode DVTTextIndentWidth -int 2
-# Page guide
+# Text Editing → Display — place the page guide at column 120.
 defaults write com.apple.dt.Xcode DVTTextPageGuideLocation -int 120
-# Show build duration
+# Show the elapsed build time in the activity viewer.
 defaults write com.apple.dt.Xcode ShowBuildOperationDuration -bool true
-# Trim trailing whitespace
+# Text Editing → Editing — trim trailing whitespace.
 defaults write com.apple.dt.Xcode DVTTextEditorTrimTrailingWhitespace -bool true
-# Trim whitespace only lines
+# Text Editing → Editing — include whitespace-only lines when trimming.
 defaults write com.apple.dt.Xcode DVTTextEditorTrimWhitespaceOnlyLines -bool true
-# Show line numbers
+# Text Editing → Display → Line numbers — On
 defaults write com.apple.dt.Xcode DVTTextShowLineNumbers -bool true
-# Use Vi key bindings in the editor
+# Text Editing → Editing → Vim key bindings — On
 defaults write com.apple.dt.Xcode KeyBindingsMode -string "Vi"
-# Show all scope guides
+# Text Editing → Display — show all scope guides.
 defaults write com.apple.dt.Xcode DVTTextScopeGuidesDisplayStyle -string "All"
-# Set custom colorscheme
+# Themes — use Default (Light) and Default (Dark) for the corresponding appearances.
 defaults write com.apple.dt.Xcode XCFontAndColorCurrentTheme -string "Default (Light).xccolortheme"
 defaults write com.apple.dt.Xcode XCFontAndColorCurrentDarkTheme -string "Default (Dark).xccolortheme"
-# Disable default devices creation
+# Prevent CoreSimulator from creating the default set of simulated devices.
 defaults write com.apple.CoreSimulator EnableDefaultSetCreation -bool false
 
-### Dock
+### System Settings → Desktop & Dock → Dock
 
-# Set the icon size of Dock items to 36 pixels
+# Size — 36
 defaults write com.apple.dock tilesize -int 36
-# Enable magnification
+# Magnification — On, up to 72
 defaults write com.apple.dock largesize -int 72
 defaults write com.apple.dock magnification -bool true
-# Put the dock on bottom
+# Position on screen → Bottom
 defaults write com.apple.dock orientation -string "bottom"
-# Enable autohide
+# Automatically hide and show the Dock — On
 defaults write com.apple.dock autohide -bool true
-# Show indicator lights for open applications in the Dock
+# Show indicators for open applications — On
 defaults write com.apple.dock show-process-indicators -bool true
 # Make Dock icons of hidden applications translucent
 defaults write com.apple.dock showhidden -bool true
-# Hide recent applications in Dock
+# Show suggested and recent apps in Dock — Off
 defaults write com.apple.dock show-recents -bool false
 
-### Windows
+### System Settings → Desktop & Dock → Windows
 
-# Remove margins from tiled windows
+# Tiled windows have margins — Off
 defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
 
-### Mission Control
+### System Settings → Desktop & Dock → Mission Control
 
-# Group windows by application
+# Group windows by application — On
 defaults write com.apple.dock "expose-group-apps" -bool true
 
-# Hot corners (modifier 0 = no key required)
-# Bottom left: put display to sleep
+# System Settings → Desktop & Dock → Hot Corners (no modifier keys required)
+# Bottom left → Put Display to Sleep
 defaults write com.apple.dock wvous-bl-corner -int 10
 defaults write com.apple.dock wvous-bl-modifier -int 0
-# Bottom right: Quick Note
+# Bottom right → Quick Note
 defaults write com.apple.dock wvous-br-corner -int 14
 defaults write com.apple.dock wvous-br-modifier -int 0
 
-# Stage Manager
+### System Settings → Desktop & Dock → Desktop & Stage Manager
 # https://gist.github.com/GreyAsteroid/c73028e447d716b02063b0870c12c6be
 
-# Disable stage manager
+# Stage Manager — Off
 defaults write com.apple.WindowManager GloballyEnabled -bool false
-# "Hide recent Apps"
+# Keep recent apps visible when Stage Manager is enabled.
 defaults write com.apple.WindowManager AutoHide -bool false
-# Click desktop to reveal it
+# Show Desktop → Always by Clicking Wallpaper
 defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool true
-# Keep desktop icons visible when revealing the desktop
+# Show Items → On Desktop — On
 defaults write com.apple.WindowManager StandardHideDesktopIcons -bool false
 
 ### TextEdit
@@ -194,7 +193,7 @@ defaults write com.apple.WindowManager StandardHideDesktopIcons -bool false
 # Start TextEdit with a blank document instead of the default file picker
 defaults write com.apple.TextEdit NSShowAppCentricOpenPanelInsteadOfUntitledFile -bool false
 
-### Mix
+### Crash reports
 
-# Makes crash reports on macOS show up as a notification instead of a modal alert
+# Request notifications for crash reports instead of modal alerts.
 defaults write com.apple.CrashReporter UseUNC -int 1

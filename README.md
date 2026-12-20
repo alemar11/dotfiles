@@ -67,12 +67,14 @@ Restart Yazi after setup. Plugin versions are tracked in `yazi/package.toml`;
 downloaded plugins are ignored by Git. Run `ya pkg upgrade` to update them and
 review the resulting manifest changes.
 
-## Skill-managed maintenance
+## Maintenance
 
-Defaults drift/audit and Swift completion refresh are handled through repository skills under `.agents/skills/`:
+[macos/defaults.sh](macos/defaults.sh) documents the intended preferences and where
+to find them in macOS or app settings. To check a single preference without
+applying changes, run `defaults read` with its domain and key, for example
+`defaults read com.apple.WindowManager EnableStandardClickToShowDesktop`.
 
-- `$dotfiles-defaults-sync` — audit/sync macOS defaults drift against `macos/defaults.sh`
-- `$dotfiles-swift-completion-update` — refresh `zsh/completions/_swift` when Swift changes
+Use the `$dotfiles-swift-completion-update` skill to refresh `zsh/completions/_swift` when Swift changes.
 
 ## Setup SSH
 

@@ -7,6 +7,7 @@ Guidance for coding agents working in this repository.
 - Default clone path is `~/Developer/dotfiles`. Keep paths relative or update all references together.
 - Do not run host-modifying scripts (`macos/install.sh`, `macos/defaults.sh`, `macos/brew.sh`) unless explicitly requested—they change system settings and install software.
 - Do not edit `macos/defaults.sh` without explicit user approval for each individual change and each new key/value proposal.
+- Write all code comments in English.
 - For dotfiles maintenance/update tasks, use the relevant specialized skill directly.
 - Manage symlinks via `./dotfiles.sh` rather than ad hoc commands.
 - When a binary is no longer installed or managed by this repository, remove its associated configuration files and `DOTFILES` entries in the same change; tracked configs must correspond to software still handled here.
@@ -22,8 +23,7 @@ Guidance for coding agents working in this repository.
 - `macos/brew.sh` installs Homebrew packages and casks (includes `shellcheck`).
 - For Homebrew list additions, do not add a generic tap list; use default Homebrew package/cask names when they resolve from default taps, and use fully qualified third-party tokens only after verifying Homebrew can resolve them without a separate tap step.
 - `macos/defaults.sh` applies macOS preferences.
-- Defaults drift/audit is skill-managed via `$dotfiles-defaults-sync`.
-- Defaults cache lives in `.cache/dotfiles-defaults-sync/`.
+- Document each preference in `macos/defaults.sh` next to its command. Include the intended value and the settings path when available.
 - Swift completion refresh is skill-managed via `$dotfiles-swift-completion-update`.
 - Swift completion cache lives in `.cache/dotfiles-swift-completion-update/`.
 
