@@ -74,7 +74,7 @@ to find them in macOS or app settings. To check a single preference without
 applying changes, run `defaults read` with its domain and key, for example
 `defaults read com.apple.WindowManager EnableStandardClickToShowDesktop`.
 
-Use the `$dotfiles-swift-completion-update` skill to refresh `zsh/completions/_swift` when Swift changes.
+See [Swift completion](AGENTS.md#swift-completion) for update instructions.
 
 ## Setup SSH
 

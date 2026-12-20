@@ -8,7 +8,6 @@ Guidance for coding agents working in this repository.
 - Do not run host-modifying scripts (`macos/install.sh`, `macos/defaults.sh`, `macos/brew.sh`) unless explicitly requested—they change system settings and install software.
 - Do not edit `macos/defaults.sh` without explicit user approval for each individual change and each new key/value proposal.
 - Write all code comments in English.
-- For dotfiles maintenance/update tasks, use the relevant specialized skill directly.
 - Manage symlinks via `./dotfiles.sh` rather than ad hoc commands.
 - When a binary is no longer installed or managed by this repository, remove its associated configuration files and `DOTFILES` entries in the same change; tracked configs must correspond to software still handled here.
 - Keep edits macOS/zsh-friendly and avoid introducing secrets or machine-specific values.
@@ -24,8 +23,14 @@ Guidance for coding agents working in this repository.
 - For Homebrew list additions, do not add a generic tap list; use default Homebrew package/cask names when they resolve from default taps, and use fully qualified third-party tokens only after verifying Homebrew can resolve them without a separate tap step.
 - `macos/defaults.sh` applies macOS preferences.
 - Document each preference in `macos/defaults.sh` next to its command. Include the intended value and the settings path when available.
-- Swift completion refresh is skill-managed via `$dotfiles-swift-completion-update`.
-- Swift completion cache lives in `.cache/dotfiles-swift-completion-update/`.
+
+### Swift completion
+
+After updating Swift, work from the repository root.
+
+1. Compare the first line of `swift --version` with `.cache/dotfiles-swift-completion-update/last-swift-version.txt`. If they match and `zsh/completions/_swift` exists, skip regeneration unless explicitly requested.
+2. If the version changed, either file is missing, or a refresh was explicitly requested, run `swift package completion-tool generate-zsh-script` and redirect its output to a temporary file. Replace `zsh/completions/_swift` only if the command succeeds and the output is nonempty. Remove the temporary file on failure.
+3. After replacing the completion, create the cache directory if needed. Save the first line of `swift --version` to `last-swift-version.txt` and the output of `date -u '+%Y-%m-%dT%H:%M:%SZ'` to `last-generated-at.txt` in that directory.
 
 ### Xcode configuration
 - `macos/xcode/copy.sh` copies keybindings and breakpoints to Xcode `UserData`.
@@ -71,7 +76,6 @@ Guidance for coding agents working in this repository.
 ## Architecture notes
 - Uses symlinks to map repo files to expected home directory locations.
 - `dotfiles.sh` manages symlinks via the `DOTFILES` array.
-- Repository skills live in `.agents/skills/`; `.claude/skills` is a symlink to it so Claude Code discovers the same skills.
 - `zshrc` derives `DOTFILES` from the `~/.zshrc` symlink target, with fallback to `~/Developer/dotfiles`.
 
 ## Maintenance notes
