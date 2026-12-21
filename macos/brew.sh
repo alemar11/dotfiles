@@ -96,9 +96,9 @@ CASKS=(
   godot
   hopper-disassembler
   iina
+  kiri
   ngrok
   openusage
-  orbstack
   proxyman
   sf-symbols
   sketch
