@@ -16,6 +16,10 @@ if [[ -d $HOME/bin ]]; then
   path=("$HOME/bin" $path)
 fi
 path=("$HOME/.local/bin" $path)
+# Kiri provides the docker CLI.
+if [[ -d $HOME/.kiri/bin ]]; then
+  path+=("$HOME/.kiri/bin")
+fi
 
 fpath=("$HOME/.zsh/functions" $fpath)
 () {
