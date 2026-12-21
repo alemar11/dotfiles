@@ -49,7 +49,6 @@ PACKAGES=(
   git
   hyperfine
   jq
-  lazydocker
   lazygit
   livekit-cli
   mactop

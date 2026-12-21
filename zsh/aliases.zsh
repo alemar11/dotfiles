@@ -43,9 +43,6 @@ alias gp='git push'
 alias gs='git status'
 alias gwip='git add -A && git commit --no-verify -m "--wip-- [skip ci]"'
 
-# Lazydocker
-alias lzd='lazydocker'
-
 alias ff='fastfetch'
 
 # Simulators
