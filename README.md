@@ -33,6 +33,7 @@ To install only the tools configured in `mise/config.toml`:
 - The macOS defaults script never prompts for a password. Unhiding `/Volumes` needs `sudo`: it runs only when sudo credentials are already cached (run `sudo -v` first) and is skipped with a warning otherwise.
 - Before setup, sign in to the Mac App Store with the Apple Account that owns the apps listed in `macos/brew.sh`. Homebrew installs SF Symbols and `mas`, which downloads the App Store apps. Installation may prompt for an administrator password.
 - If Xcode Command Line Tools are not installed, `brew.sh` may require them. You can install them with `xcode-select --install`.
+- On a new Mac, also complete [Setup SSH](#setup-ssh): no script creates `~/.ssh/config`, and without it `git push` can fail.
 
 # Xcode configuration
 
@@ -81,10 +82,10 @@ See [Swift completion](AGENTS.md#swift-completion) for update instructions.
 
 You need to modify your ~/.ssh/config file to automatically load keys into the ssh-agent and store passphrases in your keychain.
 
-`touch ~/.ssh/config`
+`touch ~/.ssh/config && chmod 600 ~/.ssh/config`
 
 ```
-Host *
+Host github.com
   UseKeychain yes
   AddKeysToAgent yes
   IdentityFile ~/.ssh/id_ed25519
@@ -94,8 +95,15 @@ Add your SSH private key to the ssh-agent and store your passphrase in the keych
 
 ```
 ssh-add --apple-use-keychain ~/.ssh/id_ed25519
-
 ```
+
+Check the connection with `ssh -T git@github.com`.
+
+If GitHub answers `Permission denied (publickey)` even though the key is
+registered on the account, SSH probably cannot unlock the private key. This
+happens when `~/.ssh/config` is missing and `ssh-add -l` reports no identities,
+especially in non-interactive sessions (such as coding agents), where SSH cannot
+ask for the passphrase. Apply the two steps above to fix it.
 
 More info can be found here:
 
