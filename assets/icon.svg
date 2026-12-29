@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="dotfiles">
+  <!-- "~/." drawn as shapes, using colors from starship.toml [palettes.main]. -->
+  <rect width="128" height="128" rx="28" fill="#2c323c"/>
+  <g fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 71C21 55 32 53 39 62S56 69 59 53" stroke="#61afef"/>
+    <path d="M89 32L69 96" stroke="#828997"/>
+  </g>
+  <circle cx="102" cy="89" r="10" fill="#63d297"/>
+</svg>
