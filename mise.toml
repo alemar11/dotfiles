@@ -33,7 +33,6 @@ homebrew_metadata = true
 "brew:lazygit" = "latest"
 "brew:livekit-cli" = "latest"
 "brew:mactop" = "latest"
-"brew:mas" = "latest"
 "brew:mattt/tap/mdexclude" = "latest"
 "brew:mise" = "latest"
 "brew:mole" = "latest"
@@ -77,19 +76,6 @@ homebrew_metadata = true
 "brew-cask:tower" = "latest"
 "brew-cask:visual-studio-code" = "latest"
 "brew-cask:xcodes-app" = "latest"
-
-# Mac App Store apps. Skipped when `mas` is not installed before the run.
-"mas:937984704" = "latest" # Amphetamine
-"mas:1388020431" = "latest" # DevCleaner
-"mas:1355679052" = "latest" # Dropover
-"mas:732710998" = "latest" # Enpass
-"mas:1433648537" = "latest" # Passepartout
-"mas:1153157709" = "latest" # Speedtest
-"mas:747648890" = "latest" # Telegram
-"mas:899247664" = "latest" # TestFlight
-"mas:425424353" = "latest" # The Unarchiver
-"mas:1450874784" = "latest" # Transporter
-"mas:310633997" = "latest" # WhatsApp
 
 # Hooks run on every bootstrap, so each command must be safe to repeat.
 [bootstrap.hooks.post-packages]

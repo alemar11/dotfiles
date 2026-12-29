@@ -1,15 +1,14 @@
 # Dotfiles
 
 Setup for my Macs, declared in [mise.toml](mise.toml) and applied with
-[`mise bootstrap`](https://mise.jdx.dev/bootstrap.html): Homebrew packages, Mac App
-Store apps, dotfile links, macOS preferences, Xcode files, and GitHub CLI extensions.
+[`mise bootstrap`](https://mise.jdx.dev/bootstrap.html): Homebrew packages,
+dotfile links, macOS preferences, Xcode files, and GitHub CLI extensions.
 
 These dotfiles are intended for Apple Silicon Macs only (M1/M2/M3 and newer). They are not supported on Intel-based Macs.
 
 ## Set up a new Mac
 
-1. Sign in to the Mac App Store with the Apple Account that owns the apps listed in `mise.toml`.
-2. Clone the repository and preview or apply the setup:
+1. Clone the repository and run the setup:
 
    ```sh
    git clone https://github.com/alemar11/dotfiles.git ~/Developer/dotfiles
@@ -17,8 +16,9 @@ These dotfiles are intended for Apple Silicon Macs only (M1/M2/M3 and newer). Th
    ./bootstrap.sh
    ```
 
-   [bootstrap.sh](bootstrap.sh) installs Homebrew, `mise`, and `mas` when they are missing, installs the formulae from third-party taps with Homebrew, trusts this repository's mise configuration, and runs `mise bootstrap`. If a package fails, it continues with the rest and lists the errors at the end; run it again after fixing them. The installers may ask for an administrator password.
-3. Run `gh auth login`, then `mise bootstrap` again to install the GitHub CLI extensions.
+   [bootstrap.sh](bootstrap.sh) installs Homebrew and `mise` when they are missing, installs the formulae from third-party taps with Homebrew, trusts this repository's mise configuration, and runs `mise bootstrap`. If a package fails, it continues with the rest and lists the errors at the end; run it again after fixing them. The installers may ask for an administrator password.
+2. Run `gh auth login`, then `./bootstrap.sh` again to install the GitHub CLI extensions.
+3. Sign in to the App Store and install the apps listed in [app-store.md](app-store.md), by hand or by asking a coding agent to open the pages of the missing ones.
 4. Complete [Setup SSH](#setup-ssh): nothing here creates `~/.ssh/config`, and without it `git push` can fail.
 5. In Xcode > Settings > Behaviors, set the "Run" script of the behavior that opens the terminal to [xcode/behaviors/open-terminal.sh](xcode/behaviors/open-terminal.sh).
 6. Install [Rex](#rex) and T3 Code by hand. Claude Code, Codex and Antigravity CLIs are not installed here: T3 Code offers their official installers, which use `~/.local/bin`.
@@ -32,13 +32,14 @@ Run these from the repository root:
 
 ```sh
 mise bootstrap status        # Compare this Mac with mise.toml
-mise bootstrap --dry-run     # Preview every change
-mise bootstrap               # Apply everything
+./bootstrap.sh --dry-run     # Preview every change
+./bootstrap.sh               # Apply everything
 mise dot apply               # Only links and Xcode files
 mise dot unapply             # Remove the links and unmodified Xcode files
 ```
 
-- `mise bootstrap` overwrites preferences changed in System Settings and Xcode files changed in Xcode. Copy the changes you want to keep into this repository first.
+- `./bootstrap.sh` is safe to run again: it skips what is already in place. Prefer it to plain `mise bootstrap`, which stops at the first package that fails.
+- It overwrites preferences changed in System Settings and Xcode files changed in Xcode. Copy the changes you want to keep into this repository first.
 - Safari preferences need Full Disk Access for the terminal app.
 - Unhiding `/Volumes` needs `sudo`: it runs only when sudo credentials are already cached (run `sudo -v` first) and is skipped with a warning otherwise.
 - Installed packages are upgraded with the shell commands `bu` (Homebrew), `mu` (mise tools), and `ghu` (GitHub CLI extensions), or `u` for all of them.

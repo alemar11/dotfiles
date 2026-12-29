@@ -30,12 +30,6 @@ if [[ -x "$BREW_BIN" ]]; then
   eval "$("$BREW_BIN" shellenv)"
 fi
 
-# mise skips App Store apps unless `mas` is installed before it starts.
-missing=()
-for tool in mise mas; do
-  command -v "$tool" >/dev/null || missing+=("$tool")
-done
-
 if [[ "$dry_run" == true ]]; then
   if ! command -v mise >/dev/null; then
     echo "❌ A preview needs mise. Install it with 'brew install mise', or run without --dry-run." >&2
@@ -49,9 +43,9 @@ else
     eval "$("$BREW_BIN" shellenv)"
   fi
 
-  if (( ${#missing[@]} > 0 )); then
-    echo "🍺 Installing ${missing[*]}..."
-    brew install "${missing[@]}"
+  if ! command -v mise >/dev/null; then
+    echo "🍺 Installing mise..."
+    brew install mise
   fi
 
   # Install third-party formulae with Homebrew, so that it taps and trusts their
@@ -88,4 +82,4 @@ if (( ${#failures[@]} > 0 )); then
   echo "Fix them and run ./bootstrap.sh again." >&2
   exit 1
 fi
-echo "✅ Setup complete."
+echo "✅ Setup complete. Install the App Store apps listed in app-store.md."
