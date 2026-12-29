@@ -56,7 +56,7 @@ After updating Swift, work from the repository root.
 - `gitconfig` - Git configuration
 - `gitignore_global` - global gitignore patterns
 - `lldbinit`, `lldbinit-Xcode` - LLDB debugger configuration
-- `rex/` - Rex Lua config (`init.lua`, `lazygit-click.lua`), linked to `~/.config/rex` with `./dotfiles.sh install rex`; Rex has no Homebrew cask and is installed manually, a documented exception to the tracked-config rule
+- `rex/` - Rex Lua config (`init.lua`), linked to `~/.config/rex` with `./dotfiles.sh install rex`; Rex has no Homebrew cask and is installed manually, a documented exception to the tracked-config rule
 
 ## Common commands
 
