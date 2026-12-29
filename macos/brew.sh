@@ -118,8 +118,11 @@ for cask in "${CASKS[@]}"; do
 done
 
 APP_STORE_IDS=(
+  937984704  # Amphetamine
   1388020431 # DevCleaner
+  1355679052 # Dropover
   732710998  # Enpass
+  1433648537 # Passepartout
   1153157709 # Speedtest
   747648890  # Telegram
   899247664  # TestFlight
