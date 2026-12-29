@@ -1,67 +1,70 @@
-# Install dotfiles
+# Dotfiles
 
-```
-./dotfiles.sh
-```
-
----
-
-## Platform Support
+Setup for my Macs, declared in [mise.toml](mise.toml) and applied with
+[`mise bootstrap`](https://mise.jdx.dev/bootstrap.html): Homebrew packages, Mac App
+Store apps, dotfile links, macOS preferences, Xcode files, and GitHub CLI extensions.
 
 These dotfiles are intended for Apple Silicon Macs only (M1/M2/M3 and newer). They are not supported on Intel-based Macs.
 
----
+## Set up a new Mac
 
-# macOS
+1. Sign in to the Mac App Store with the Apple Account that owns the apps listed in `mise.toml`.
+2. Clone the repository and preview or apply the setup:
 
-In the *macos* folder there are scripts to install Homebrew packages, mise-managed development tools, and apply `macOS` defaults. Claude Code, Codex and Antigravity CLIs are not installed here: T3 Code offers their official installers, which use `~/.local/bin`.
+   ```sh
+   git clone https://github.com/alemar11/dotfiles.git ~/Developer/dotfiles
+   cd ~/Developer/dotfiles
+   ./bootstrap.sh
+   ```
 
+   [bootstrap.sh](bootstrap.sh) installs Homebrew, `mise`, and `mas` when they are missing, trusts this repository's mise configuration, and runs `mise bootstrap`. The installers may ask for an administrator password.
+3. Run `gh auth login`, then `mise bootstrap` again to install the GitHub CLI extensions.
+4. Complete [Setup SSH](#setup-ssh): nothing here creates `~/.ssh/config`, and without it `git push` can fail.
+5. Install [Rex](#rex) and T3 Code by hand. Claude Code, Codex and Antigravity CLIs are not installed here: T3 Code offers their official installers, which use `~/.local/bin`.
+
+On a Mac that is already in use, mise stops instead of replacing existing files.
+Move them away, or pass `--force-dotfiles` to replace them and keep backups.
+
+## Everyday use
+
+Run these from the repository root:
+
+```sh
+mise bootstrap status        # Compare this Mac with mise.toml
+mise bootstrap --dry-run     # Preview every change
+mise bootstrap               # Apply everything
+mise dot apply               # Only links and Xcode files
+mise dot unapply             # Remove the links and unmodified Xcode files
 ```
-./macos/install.sh
-```
 
-At the end it asks whether to symlink the dotfiles (`./dotfiles.sh install`) and copy the Xcode configuration (`./macos/xcode/copy.sh`); both default to no. Pass `--link-dotfiles` and/or `--copy-xcode` to run them without prompting. Without a terminal, they are skipped unless their flag is passed.
+- `mise bootstrap` overwrites preferences changed in System Settings and Xcode files changed in Xcode. Copy the changes you want to keep into this repository first.
+- Safari preferences need Full Disk Access for the terminal app.
+- Unhiding `/Volumes` needs `sudo`: it runs only when sudo credentials are already cached (run `sudo -v` first) and is skipped with a warning otherwise.
+- Installed packages are upgraded with the shell commands `bu` (Homebrew), `mu` (mise tools), and `ghu` (GitHub CLI extensions), or `u` for all of them.
+- Deleting a package from `mise.toml` does not uninstall it. Use `brew uninstall`.
 
-To install only the tools configured in `mise/config.toml`:
-
-```
-./macos/mise.sh
-```
-
-# Interactive Steps and Permissions
-
-- The macOS defaults script never prompts for a password. Unhiding `/Volumes` needs `sudo`: it runs only when sudo credentials are already cached (run `sudo -v` first) and is skipped with a warning otherwise.
-- Before setup, sign in to the Mac App Store with the Apple Account that owns the apps listed in `macos/brew.sh`. Homebrew installs SF Symbols and `mas`, which downloads the App Store apps. Installation may prompt for an administrator password.
-- If Xcode Command Line Tools are not installed, `brew.sh` may require them. You can install them with `xcode-select --install`.
-- On a new Mac, also complete [Setup SSH](#setup-ssh): no script creates `~/.ssh/config`, and without it `git push` can fail.
-
-# Xcode configuration
-
-```
-./macos/xcode/copy.sh
-```
+Development tools are listed in [mise/config.toml](mise/config.toml), the global mise configuration.
 
 ---
 
 ## Repository Location and DOTFILES Resolution
 
 - Recommended clone path: `~/Developer/dotfiles`.
-- During installation, `dotfiles.sh` creates a symlink from the repo’s `zshrc` to `~/.zshrc`. The shell configuration then derives the repository path via that symlink and exports it as `DOTFILES`.
-  - In other words, `DOTFILES` resolves automatically as “the directory containing the file that `~/.zshrc` links to”, so the repository can live anywhere as long as `~/.zshrc` is linked by `./dotfiles.sh install`.
+- During installation, mise creates a symlink from the repo’s `zshrc` to `~/.zshrc`. The shell configuration then derives the repository path via that symlink and exports it as `DOTFILES`.
+  - In other words, `DOTFILES` resolves automatically as “the directory containing the file that `~/.zshrc` links to”, so the repository can live anywhere as long as `~/.zshrc` is linked by `mise dot apply`.
   - If you choose not to symlink `~/.zshrc`, set `DOTFILES` manually in your environment to the repo root so custom scripts on your `PATH` (e.g., `bin/*`) are available: `export DOTFILES=~/Developer/dotfiles && export PATH="$DOTFILES/bin:$PATH"`.
-- Fastfetch configuration is managed through the `fastfetch/` folder, which `dotfiles.sh` links to `~/.config/fastfetch`.
-- Ghostty configuration is managed through `ghostty/config.ghostty`, which `dotfiles.sh` links to `~/.config/ghostty/config.ghostty`.
-- Prompt configuration is managed through `starship.toml`, which `dotfiles.sh` links to `~/.config/starship.toml`.
+- Fastfetch configuration is managed through the `fastfetch/` folder, linked to `~/.config/fastfetch`.
+- Ghostty configuration is managed through `ghostty/config.ghostty`, linked to `~/.config/ghostty/config.ghostty`.
+- Prompt configuration is managed through `starship.toml`, linked to `~/.config/starship.toml`.
 - `zsh/prompt.zsh` only initializes Starship; prompt layout and custom segments live in `starship.toml`.
 
 ## Yazi
 
 The Yazi configuration shows Git status indicators beside files and directories
 using the official [Git plugin](https://github.com/yazi-rs/plugins/tree/main/git.yazi).
-After installing Yazi, link its configuration and restore the locked plugin version:
+After the setup, restore the locked plugin version:
 
 ```sh
-./dotfiles.sh install yazi
 ya pkg install
 ```
 
@@ -71,7 +74,7 @@ review the resulting manifest changes.
 
 ## Maintenance
 
-[macos/defaults.sh](macos/defaults.sh) documents the intended preferences and where
+[mise.toml](mise.toml) documents the intended preferences and where
 to find them in macOS or app settings. To check a single preference without
 applying changes, run `defaults read` with its domain and key, for example
 `defaults read com.apple.WindowManager EnableStandardClickToShowDesktop`.
@@ -115,12 +118,8 @@ More info can be found here:
 
 The Rex configuration lives in `rex/` and adds a floating lazygit layer for the
 selected pane's directory (`cmd+g`) and a clear-terminal shortcut (`cmd+r`).
-Rex has no Homebrew cask, so install the app manually, then link its
-configuration:
-
-```sh
-./dotfiles.sh install rex
-```
+Rex has no Homebrew cask, so install the app manually; mise links its
+configuration.
 
 App preferences (themes, fonts, sidebar) are stored by Rex in macOS defaults
 and are not tracked here.

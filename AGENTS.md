@@ -5,24 +5,23 @@ Guidance for coding agents working in this repository.
 ## Quick rules
 - Apple Silicon only (M1/M2/M3+). Do not assume Intel support.
 - Default clone path is `~/Developer/dotfiles`. Keep paths relative or update all references together.
-- Do not run host-modifying scripts (`macos/install.sh`, `macos/defaults.sh`, `macos/brew.sh`) unless explicitly requested—they change system settings and install software.
-- Do not edit `macos/defaults.sh` without explicit user approval for each individual change and each new key/value proposal.
+- Do not run `./bootstrap.sh`, `mise bootstrap`, or `mise dot apply`/`unapply` without `--dry-run` unless explicitly requested—they change system settings and install software. `mise bootstrap status` and `--dry-run` are safe.
+- Do not edit the macOS preferences in `mise.toml` without explicit user approval for each individual change and each new key/value proposal.
 - Write all code comments in English.
-- Manage symlinks via `./dotfiles.sh` rather than ad hoc commands.
-- When a binary is no longer installed or managed by this repository, remove its associated configuration files and `DOTFILES` entries in the same change; tracked configs must correspond to software still handled here.
+- Manage symlinks via `[dotfiles]` in `mise.toml` rather than ad hoc commands.
+- When a binary is no longer installed or managed by this repository, remove its associated configuration files and `[dotfiles]` entries in the same change; tracked configs must correspond to software still handled here.
 - Keep edits macOS/zsh-friendly and avoid introducing secrets or machine-specific values.
 
 ## Core components
 
-### Main installation
-- `dotfiles.sh` symlinks repo files into the home directory and manages install/remove/clean flows.
-
-### macOS setup
-- `macos/install.sh` runs `brew.sh`, `mise.sh`, and `defaults.sh`, then optionally `./dotfiles.sh install` and `macos/xcode/copy.sh` (prompted, default no; `--link-dotfiles` / `--copy-xcode` opt in without prompting). A failing step does not stop later steps; failures are summarized and the script exits 1.
-- `macos/brew.sh` installs Homebrew packages and casks (including `shellcheck`) and Mac App Store apps via `mas`.
-- For Homebrew list additions, do not add a generic tap list; use default Homebrew package/cask names when they resolve from default taps, and use fully qualified third-party tokens only after verifying Homebrew can resolve them without a separate tap step.
-- `macos/defaults.sh` applies macOS preferences.
-- Document each preference in `macos/defaults.sh` next to its command. Include the intended value and the settings path when available.
+### Machine setup
+- `mise.toml` declares the whole setup for `mise bootstrap`: Homebrew packages and casks, Mac App Store apps, symlinks, macOS preferences, and hooks. It applies only from the repository root.
+- `mise/config.toml` is the global mise config and lists development tools only. Keep machine setup out of it, or it would apply when bootstrapping any other project.
+- `bootstrap.sh` installs Homebrew, `mise`, and `mas` when missing, then runs `mise bootstrap` with the given arguments. `mas` must exist before the run, or mise skips the App Store apps.
+- Homebrew stays installed for upgrades (`bu`); `homebrew_metadata = true` hands casks to it.
+- Use default Homebrew package/cask names when they resolve from default taps, and fully qualified names (`brew:owner/tap/formula`) for third-party taps.
+- Document each preference in `mise.toml` next to its key. Include the intended value and the settings path when available.
+- Hooks run on every bootstrap: keep them safe to repeat, and do not let an optional step fail the run.
 
 ### Swift completion
 
@@ -33,8 +32,8 @@ After updating Swift, work from the repository root.
 3. After replacing the completion, create the cache directory if needed. Save the first line of `swift --version` to `last-swift-version.txt` and the output of `date -u '+%Y-%m-%dT%H:%M:%SZ'` to `last-generated-at.txt` in that directory.
 
 ### Xcode configuration
-- `macos/xcode/copy.sh` copies keybindings and breakpoints to Xcode `UserData`.
-- Contains custom keybindings and breakpoints.
+- `macos/xcode/` holds custom keybindings and breakpoints, which mise copies to Xcode `UserData`. Xcode rewrites these files, so bring changes made in Xcode back here. Keep breakpoints disabled by default and drop generated `<Location>` entries.
+- `macos/xcode behaviors scripts/open-terminal.sh` is run by an Xcode Behavior to open the project folder in Rex.
 
 ### Shell configuration
 - `zshrc` sources all `zsh/*.zsh` files.
@@ -56,26 +55,19 @@ After updating Swift, work from the repository root.
 - `gitconfig` - Git configuration
 - `gitignore_global` - global gitignore patterns
 - `lldbinit`, `lldbinit-Xcode` - LLDB debugger configuration
-- `rex/` - Rex Lua config (`init.lua`), linked to `~/.config/rex` with `./dotfiles.sh install rex`; Rex has no Homebrew cask and is installed manually, a documented exception to the tracked-config rule
+- `rex/` - Rex Lua config (`init.lua`), linked to `~/.config/rex`; Rex has no Homebrew cask and is installed manually, a documented exception to the tracked-config rule
 
 ## Common commands
 
-### Initial setup
 ```bash
-./dotfiles.sh install       # Install all dotfiles (symlinks)
-./macos/install.sh          # macOS setup (from repo root; run only when asked)
-./macos/xcode/copy.sh       # Copy Xcode configuration
-```
-
-### Managing dotfiles
-```bash
-./dotfiles.sh remove --yes  # Remove all symlinks (confirmation or --yes required)
-./dotfiles.sh clean --yes   # Clean broken symlinks
+./bootstrap.sh              # Set up a new Mac (run only when asked)
+mise bootstrap status       # Compare this Mac with mise.toml
+mise bootstrap --dry-run    # Preview every change
 ```
 
 ## Architecture notes
 - Uses symlinks to map repo files to expected home directory locations.
-- `dotfiles.sh` manages symlinks via the `DOTFILES` array.
+- mise manages symlinks via `[dotfiles]` in `mise.toml`.
 - `zshrc` derives `DOTFILES` from the `~/.zshrc` symlink target, with fallback to `~/Developer/dotfiles`.
 
 ## Maintenance notes
