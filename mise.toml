@@ -101,7 +101,7 @@ if ! gh auth status >/dev/null 2>&1; then
   exit 0
 fi
 installed="$(gh extension list | cut -f2)"
-for extension in dlvhdr/gh-dash github/gh-pr-artifact github/gh-stack; do
+for extension in github/gh-pr-artifact github/gh-stack; do
   if ! printf '%s\n' "$installed" | grep -qxF "$extension"; then
     gh extension install "$extension" || echo "⚠️ Failed to install GitHub CLI extension: $extension"
   fi

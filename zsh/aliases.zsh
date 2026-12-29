@@ -91,7 +91,6 @@ mu() {
 }
 
 # GitHub CLI extensions
-alias ghd='gh dash'
 alias ghu='gh extension upgrade --all'
 
 # Update Homebrew, mise-managed tools, and GitHub CLI extensions.
