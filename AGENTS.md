@@ -18,7 +18,7 @@ Guidance for coding agents working in this repository.
 - `mise.toml` declares the whole setup for `mise bootstrap`: Homebrew packages and casks, symlinks, macOS preferences, and hooks. It applies only from the repository root.
 - `mise/config.toml` is the global mise config and lists development tools only. Keep machine setup out of it, or it would apply when bootstrapping any other project.
 - `bootstrap.sh` installs Homebrew and `mise` when missing, installs third-party tap formulae with Homebrew, then runs `mise bootstrap` with the given arguments. Packages run separately, so a failed one does not block the rest.
-- `app-store.md` lists the Mac App Store apps. When asked to install them, find the missing ones with the command in that file, open each page with `open "macappstore://apps.apple.com/app/id<ID>"`, and let the user confirm the installation. Do not use `mas`: it can hang on macOS 27.4.
+- `app-store.md` lists the Mac App Store apps. When asked to install them, find the missing ones with the command in that file, open each page with `open "macappstore://apps.apple.com/app/id<ID>"`, and, if you can control the screen, press the download or "Get" button yourself; otherwise ask the user to press it. Install only listed apps, never buy a paid app or subscription, and leave sign-in, passwords, and Touch ID to the user. Do not use `mas`: it can hang on macOS 27.4.
 - Homebrew stays installed for upgrades (`bu`); `homebrew_metadata = true` hands casks to it.
 - Use default Homebrew package/cask names when they resolve from default taps, and fully qualified names (`brew:owner/tap/formula`) for third-party taps.
 - Document each preference in `mise.toml` next to its key. Include the intended value and the settings path when available.
