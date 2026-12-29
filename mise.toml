@@ -1,0 +1,270 @@
+# Machine setup applied by `mise bootstrap` from the repository root.
+# Development tools stay in mise/config.toml, which is the global mise config.
+#
+#   ./bootstrap.sh --dry-run   # Preview every change
+#   ./bootstrap.sh             # Apply everything
+#   mise bootstrap status      # Compare this Mac with the declared state
+
+[bootstrap.brew]
+# Take ownership of apps already present in /Applications.
+adopt = true
+# Record casks as Homebrew does, so `bu` keeps upgrading them.
+homebrew_metadata = true
+
+[bootstrap.packages]
+# Homebrew formulae
+"brew:alemar11/tap/mangapy" = "latest"
+"brew:aria2" = "latest"
+"brew:asc" = "latest"
+"brew:bat" = "latest"
+"brew:blacktop/tap/ipsw" = "latest"
+"brew:cloc" = "latest"
+"brew:cmake" = "latest"
+"brew:cocoapods" = "latest"
+"brew:eza" = "latest"
+"brew:fastfetch" = "latest"
+"brew:fd" = "latest"
+"brew:ffmpeg" = "latest"
+"brew:firebase-cli" = "latest"
+"brew:fzf" = "latest"
+"brew:gh" = "latest"
+"brew:git" = "latest"
+"brew:hyperfine" = "latest"
+"brew:jq" = "latest"
+"brew:lazygit" = "latest"
+"brew:livekit-cli" = "latest"
+"brew:mactop" = "latest"
+"brew:mattt/tap/mdexclude" = "latest"
+"brew:mise" = "latest"
+"brew:mole" = "latest"
+"brew:nginx" = "latest"
+"brew:pandoc" = "latest"
+"brew:pi-coding-agent" = "latest"
+"brew:playwright-cli" = "latest"
+"brew:rea" = "latest"
+"brew:ripgrep" = "latest"
+"brew:rizin" = "latest"
+"brew:shellcheck" = "latest"
+"brew:starship" = "latest"
+"brew:swift-format" = "latest"
+"brew:tree" = "latest"
+"brew:watchman" = "latest"
+"brew:yazi" = "latest"
+"brew:yt-dlp" = "latest"
+"brew:zoxide" = "latest"
+"brew:wget" = "latest"
+"brew:xcodes" = "latest"
+
+# Homebrew casks
+"brew-cask:android-cli" = "latest"
+"brew-cask:appcleaner" = "latest"
+"brew-cask:blender" = "latest"
+"brew-cask:bruno" = "latest"
+"brew-cask:font-fira-code-nerd-font" = "latest"
+"brew-cask:google-chrome" = "latest"
+"brew-cask:godot" = "latest"
+"brew-cask:hopper-disassembler" = "latest"
+"brew-cask:iina" = "latest"
+"brew-cask:kiri" = "latest"
+"brew-cask:ngrok" = "latest"
+"brew-cask:openusage" = "latest"
+"brew-cask:proxyman" = "latest"
+"brew-cask:sf-symbols" = "latest"
+"brew-cask:sketch" = "latest"
+"brew-cask:tablepro" = "latest"
+"brew-cask:tailscale-app" = "latest"
+"brew-cask:tcp-viewer" = "latest"
+"brew-cask:tower" = "latest"
+"brew-cask:visual-studio-code" = "latest"
+"brew-cask:xcodes-app" = "latest"
+
+# Hooks run on every bootstrap, so each command must be safe to repeat.
+[bootstrap.hooks.post-packages]
+description = "Install missing GitHub CLI extensions"
+run = '''
+export PATH="/opt/homebrew/bin:$PATH"
+if ! gh auth status >/dev/null 2>&1; then
+  echo "⚠️ Skipping GitHub CLI extensions: run 'gh auth login', then './bootstrap.sh' again."
+  exit 0
+fi
+installed="$(gh extension list | cut -f2)"
+for extension in github/gh-pr-artifact github/gh-stack; do
+  if ! printf '%s\n' "$installed" | grep -qxF "$extension"; then
+    gh extension install "$extension" || echo "⚠️ Failed to install GitHub CLI extension: $extension"
+  fi
+done
+'''
+
+[bootstrap.hooks.pre-defaults]
+description = "Quit System Settings so it cannot overwrite preferences"
+run = "osascript -e 'tell application \"System Settings\" to quit' 2>/dev/null || true"
+
+[bootstrap.hooks.post-defaults]
+description = "Show ~/Library and /Volumes in Finder"
+run = '''
+chflags nohidden ~/Library
+if ! sudo -n chflags nohidden /Volumes 2>/dev/null; then
+  echo "⚠️ Skipping /Volumes visibility change (sudo requires password)."
+fi
+'''
+
+# Symlinks into the home directory, plus copies for files that Xcode rewrites.
+[dotfiles]
+"~/.config/bat" = { source = "bat", mode = "symlink" }
+"~/.curlrc" = { source = "curlrc", mode = "symlink" }
+"~/.config/fastfetch" = { source = "fastfetch", mode = "symlink" }
+"~/.git_template" = { source = "git_template", mode = "symlink" }
+"~/.gitconfig" = { source = "gitconfig", mode = "symlink" }
+"~/.gitignore_global" = { source = "gitignore_global", mode = "symlink" }
+"~/.config/ghostty/config.ghostty" = { source = "ghostty/config.ghostty", mode = "symlink" }
+"~/.config/ghostty/themes/dotfiles-dark" = { source = "ghostty/themes/dotfiles-dark", mode = "symlink" }
+"~/.config/ghostty/themes/dotfiles-light" = { source = "ghostty/themes/dotfiles-light", mode = "symlink" }
+"~/.hushlogin" = { source = "hushlogin", mode = "symlink" }
+"~/.lldb_helpers" = { source = "lldb_helpers", mode = "symlink" }
+"~/.lldbinit" = { source = "lldbinit", mode = "symlink" }
+"~/.lldbinit-Xcode" = { source = "lldbinit-Xcode", mode = "symlink" }
+"~/.mactop/theme.json" = { source = "mactop/theme.json", mode = "symlink" }
+"~/.config/mise/config.toml" = { source = "mise/config.toml", mode = "symlink" }
+"~/.config/rex" = { source = "rex", mode = "symlink" }
+"~/.config/starship.toml" = { source = "starship.toml", mode = "symlink" }
+"~/.config/yazi" = { source = "yazi", mode = "symlink" }
+"~/.zsh" = { source = "zsh", mode = "symlink" }
+"~/.zshenv" = { source = "zshenv", mode = "symlink" }
+"~/.zshrc" = { source = "zshrc", mode = "symlink" }
+"~/Library/Developer/Xcode/UserData/KeyBindings/AM.idekeybindings" = { source = "xcode/keybindings.idekeybindings", mode = "copy" }
+"~/Library/Developer/Xcode/UserData/xcdebugger/Breakpoints_v2.xcbkptlist" = { source = "xcode/breakpoints.xcbkptlist", mode = "copy" }
+# macOS preferences. Inspect a saved value with `defaults read DOMAIN KEY`.
+# Safari and some other domains need Full Disk Access for the terminal app.
+
+[bootstrap.settings.macos.defaults."com.apple.menuextra.battery"]
+# System Settings → Menu Bar → Battery → Battery Options → Show Percentage — On
+ShowPercent = true
+
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+# System Settings → Appearance → Dark
+AppleInterfaceStyle = "Dark"
+# Repeat held keys instead of opening the accent menu.
+ApplePressAndHoldEnabled = false
+# System Settings → Appearance → Liquid Glass — set the tint amount to 0.5 (macOS 27+).
+NSGlassTintAmount = 0.5
+# Finder → Settings → Advanced → Show all filename extensions — On
+AppleShowAllExtensions = true
+# System Settings → Mouse → Point & Click → Tracking speed — 1.2
+"com.apple.mouse.scaling" = 1.2
+# System Settings → Trackpad → Point & Click → Tracking speed — 1.2
+"com.apple.trackpad.scaling" = 1.2
+# System Settings → Mouse → Natural scrolling — Off (shared with Trackpad → Scroll & Zoom)
+"com.apple.swipescrolldirection" = false
+
+[bootstrap.settings.macos.defaults."com.apple.finder"]
+# Show hidden files by default. Toggle visibility with Command-Shift-Period.
+AppleShowAllFiles = true
+# Finder → View → Show Path Bar
+ShowPathbar = true
+# Finder → Settings → General → Show these items on the desktop → Hard disks — Off
+ShowHardDrivesOnDesktop = false
+# Use Columns as the default view (Finder → View → as Columns).
+FXPreferredViewStyle = "clmv"
+# Finder → Settings → General → New Finder windows show → Desktop
+NewWindowTarget = "PfDe"
+NewWindowTargetPath = "file://{{ env.HOME }}/Desktop/"
+# Finder → Settings → Advanced → Show warning before changing an extension — Off
+FXEnableExtensionChangeWarning = false
+
+[bootstrap.settings.macos.defaults."com.apple.desktopservices"]
+# Avoid creating .DS_Store files on network or USB volumes.
+DSDontWriteNetworkStores = true
+DSDontWriteUSBStores = true
+
+# System Settings → Trackpad → Point & Click → Tap to click — On for built-in and Bluetooth trackpads
+[bootstrap.settings.macos.defaults."com.apple.AppleMultitouchTrackpad"]
+Clicking = true
+
+[bootstrap.settings.macos.defaults."com.apple.driver.AppleBluetoothMultitouch.trackpad"]
+Clicking = true
+
+[bootstrap.settings.macos.defaults."com.apple.driver.AppleBluetoothMultitouch.mouse"]
+# System Settings → Mouse → Point & Click → Secondary click → Click Right Side
+MouseButtonMode = "TwoButton"
+
+[bootstrap.settings.macos.defaults."com.apple.Safari"]
+# Safari → Settings → Advanced → Show full website address — On
+ShowFullURLInSmartSearchField = true
+# Safari → Settings → General → Homepage — empty
+HomePage = ""
+# Safari → Settings → Advanced → Show features for web developers — On
+IncludeDevelopMenu = true
+WebKitDeveloperExtrasEnabledPreferenceKey = true
+"com.apple.Safari.ContentPageGroupIdentifier.WebKit2DeveloperExtrasEnabled" = true
+
+[bootstrap.settings.macos.defaults."com.apple.dt.Xcode"]
+# Xcode → Settings → Text Editing → Indentation — set tab width and indent width to 2 spaces.
+DVTTextIndentTabWidth = 2
+DVTTextIndentWidth = 2
+# Text Editing → Display — place the page guide at column 120.
+DVTTextPageGuideLocation = 120
+# Show the elapsed build time in the activity viewer.
+ShowBuildOperationDuration = true
+# Text Editing → Editing — trim trailing whitespace.
+DVTTextEditorTrimTrailingWhitespace = true
+# Text Editing → Editing — include whitespace-only lines when trimming.
+DVTTextEditorTrimWhitespaceOnlyLines = true
+# Text Editing → Display → Line numbers — On
+DVTTextShowLineNumbers = true
+# Text Editing → Editing → Vim key bindings — On
+KeyBindingsMode = "Vi"
+# Text Editing → Display — show all scope guides.
+DVTTextScopeGuidesDisplayStyle = "All"
+# Themes — use Default (Light) and Default (Dark) for the corresponding appearances.
+XCFontAndColorCurrentTheme = "Default (Light).xccolortheme"
+XCFontAndColorCurrentDarkTheme = "Default (Dark).xccolortheme"
+
+[bootstrap.settings.macos.defaults."com.apple.CoreSimulator"]
+# Prevent CoreSimulator from creating the default set of simulated devices.
+EnableDefaultSetCreation = false
+
+# System Settings → Desktop & Dock
+[bootstrap.settings.macos.defaults."com.apple.dock"]
+# Dock → Size — 51
+tilesize = 51.0
+# Dock → Magnification — On, up to 78
+largesize = 78.0
+magnification = true
+# Dock → Position on screen → Bottom
+orientation = "bottom"
+# Dock → Automatically hide and show the Dock — Off
+autohide = false
+# Dock → Show indicators for open applications — On
+show-process-indicators = true
+# Make Dock icons of hidden applications translucent.
+showhidden = true
+# Dock → Show suggested and recent apps in Dock — Off
+show-recents = false
+# Mission Control → Group windows by application — On
+expose-group-apps = true
+# Hot Corners (no modifier keys required) → Bottom left → Put Display to Sleep
+wvous-bl-corner = 10
+wvous-bl-modifier = 0
+# Hot Corners (no modifier keys required) → Bottom right → Quick Note
+wvous-br-corner = 14
+wvous-br-modifier = 0
+
+[bootstrap.settings.macos.defaults."com.apple.WindowManager"]
+# Desktop & Dock → Windows → Tiled windows have margins — Off
+EnableTiledWindowMargins = false
+# Desktop & Dock → Desktop & Stage Manager → Stage Manager — On
+GloballyEnabled = true
+# Keep recent apps visible when Stage Manager is enabled.
+AutoHide = false
+# Desktop & Stage Manager → Show Desktop → Always by Clicking Wallpaper
+EnableStandardClickToShowDesktop = true
+# Desktop & Stage Manager → Show Items → On Desktop — On
+StandardHideDesktopIcons = false
+
+[bootstrap.settings.macos.defaults."com.apple.TextEdit"]
+# Start TextEdit with a blank document instead of the default file picker.
+NSShowAppCentricOpenPanelInsteadOfUntitledFile = false
+
+[bootstrap.settings.macos.defaults."com.apple.CrashReporter"]
+# Request notifications for crash reports instead of modal alerts.
+UseUNC = 1
