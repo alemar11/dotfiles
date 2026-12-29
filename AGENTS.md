@@ -32,8 +32,8 @@ After updating Swift, work from the repository root.
 3. After replacing the completion, create the cache directory if needed. Save the first line of `swift --version` to `last-swift-version.txt` and the output of `date -u '+%Y-%m-%dT%H:%M:%SZ'` to `last-generated-at.txt` in that directory.
 
 ### Xcode configuration
-- `macos/xcode/` holds custom keybindings and breakpoints, which mise copies to Xcode `UserData`. Xcode rewrites these files, so bring changes made in Xcode back here. Keep breakpoints disabled by default and drop generated `<Location>` entries.
-- `macos/xcode behaviors scripts/open-terminal.sh` is run by an Xcode Behavior to open the project folder in Rex.
+- `xcode/` holds custom keybindings and breakpoints, which mise copies to Xcode `UserData`. Xcode rewrites these files, so bring changes made in Xcode back here. Keep breakpoints disabled by default and drop generated `<Location>` entries.
+- `xcode/behaviors/open-terminal.sh` is run by an Xcode Behavior to open the project folder in Rex.
 
 ### Shell configuration
 - `zshrc` sources all `zsh/*.zsh` files.

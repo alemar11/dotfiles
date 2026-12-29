@@ -20,7 +20,8 @@ These dotfiles are intended for Apple Silicon Macs only (M1/M2/M3 and newer). Th
    [bootstrap.sh](bootstrap.sh) installs Homebrew, `mise`, and `mas` when they are missing, trusts this repository's mise configuration, and runs `mise bootstrap`. The installers may ask for an administrator password.
 3. Run `gh auth login`, then `mise bootstrap` again to install the GitHub CLI extensions.
 4. Complete [Setup SSH](#setup-ssh): nothing here creates `~/.ssh/config`, and without it `git push` can fail.
-5. Install [Rex](#rex) and T3 Code by hand. Claude Code, Codex and Antigravity CLIs are not installed here: T3 Code offers their official installers, which use `~/.local/bin`.
+5. In Xcode > Settings > Behaviors, set the "Run" script of the behavior that opens the terminal to [xcode/behaviors/open-terminal.sh](xcode/behaviors/open-terminal.sh).
+6. Install [Rex](#rex) and T3 Code by hand. Claude Code, Codex and Antigravity CLIs are not installed here: T3 Code offers their official installers, which use `~/.local/bin`.
 
 On a Mac that is already in use, mise stops instead of replacing existing files.
 Move them away, or pass `--force-dotfiles` to replace them and keep backups.

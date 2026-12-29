@@ -144,8 +144,8 @@ fi
 "~/.zsh" = { source = "zsh", mode = "symlink" }
 "~/.zshenv" = { source = "zshenv", mode = "symlink" }
 "~/.zshrc" = { source = "zshrc", mode = "symlink" }
-"~/Library/Developer/Xcode/UserData/KeyBindings/AM.idekeybindings" = { source = "macos/xcode/AM.idekeybindings", mode = "copy" }
-"~/Library/Developer/Xcode/UserData/xcdebugger/Breakpoints_v2.xcbkptlist" = { source = "macos/xcode/Breakpoints_v2.xcbkptlist", mode = "copy" }
+"~/Library/Developer/Xcode/UserData/KeyBindings/AM.idekeybindings" = { source = "xcode/AM.idekeybindings", mode = "copy" }
+"~/Library/Developer/Xcode/UserData/xcdebugger/Breakpoints_v2.xcbkptlist" = { source = "xcode/Breakpoints_v2.xcbkptlist", mode = "copy" }
 # macOS preferences. Inspect a saved value with `defaults read DOMAIN KEY`.
 # Safari and some other domains need Full Disk Access for the terminal app.
 
