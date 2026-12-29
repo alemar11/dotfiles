@@ -72,7 +72,7 @@ bu() {
     brew upgrade --formula --yes || return
 
   # Only upgrade CLI tools and Fira Code Nerd Font.
-  local -a allowed_casks=(android-cli antigravity-cli claude-code@latest codex font-fira-code-nerd-font ngrok)
+  local -a allowed_casks=(android-cli font-fira-code-nerd-font ngrok)
   local -a casks
   casks=(${(f)"$(brew outdated --cask --quiet)"}) || return
   casks=(${casks:*allowed_casks})

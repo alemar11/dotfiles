@@ -82,12 +82,9 @@ gh extension install --force github/gh-stack
 
 CASKS=(
   android-cli
-  antigravity-cli
   appcleaner
   blender
   bruno
-  claude-code@latest
-  codex
   font-fira-code-nerd-font
   google-chrome
   godot
