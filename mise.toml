@@ -1,7 +1,8 @@
 # Machine setup applied by `mise bootstrap` from the repository root.
 # Development tools stay in mise/config.toml, which is the global mise config.
 #
-#   mise bootstrap --dry-run   # Preview every change
+#   ./bootstrap.sh --dry-run   # Preview every change
+#   ./bootstrap.sh             # Apply everything
 #   mise bootstrap status      # Compare this Mac with the declared state
 
 [bootstrap.brew]
@@ -83,7 +84,7 @@ description = "Install missing GitHub CLI extensions"
 run = '''
 export PATH="/opt/homebrew/bin:$PATH"
 if ! gh auth status >/dev/null 2>&1; then
-  echo "⚠️ Skipping GitHub CLI extensions: run 'gh auth login', then 'mise bootstrap' again."
+  echo "⚠️ Skipping GitHub CLI extensions: run 'gh auth login', then './bootstrap.sh' again."
   exit 0
 fi
 installed="$(gh extension list | cut -f2)"

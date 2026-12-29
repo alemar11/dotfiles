@@ -38,6 +38,10 @@ if [[ "$dry_run" == true ]]; then
 else
   # `bu` and the third-party formulae below need Homebrew itself.
   if [[ ! -x "$BREW_BIN" ]]; then
+    if [[ ! -t 0 ]] && ! sudo -n true 2>/dev/null; then
+      echo "❌ Installing Homebrew needs an administrator password. Run this script in a terminal app." >&2
+      exit 1
+    fi
     echo "🍺 Installing Homebrew..."
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     eval "$("$BREW_BIN" shellenv)"
