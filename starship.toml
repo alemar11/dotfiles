@@ -29,7 +29,7 @@ command_timeout = 2000
 palette = "main"
 
 [directory]
-style = "bold fg:dark_blue"
+style = "bold fg:blue"
 format = "[$path ]($style)"
 truncation_length = 3
 truncation_symbol = "…/"
@@ -164,8 +164,7 @@ style = "fg:gray"
 format = '[$duration]($style)'
 
 [palettes.main]
-dark_blue = "#61afef"
-blue = "#56b6c2"
+blue = "#61afef"
 red = "#e06c75"
 green = "#63d297"
 purple = "#c678dd"
