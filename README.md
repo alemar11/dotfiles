@@ -17,7 +17,7 @@ These dotfiles are intended for Apple Silicon Macs only (M1/M2/M3 and newer). Th
    ./bootstrap.sh
    ```
 
-   [bootstrap.sh](bootstrap.sh) installs Homebrew, `mise`, and `mas` when they are missing, trusts this repository's mise configuration, and runs `mise bootstrap`. The installers may ask for an administrator password.
+   [bootstrap.sh](bootstrap.sh) installs Homebrew, `mise`, and `mas` when they are missing, installs the formulae from third-party taps with Homebrew, trusts this repository's mise configuration, and runs `mise bootstrap`. If a package fails, it continues with the rest and lists the errors at the end; run it again after fixing them. The installers may ask for an administrator password.
 3. Run `gh auth login`, then `mise bootstrap` again to install the GitHub CLI extensions.
 4. Complete [Setup SSH](#setup-ssh): nothing here creates `~/.ssh/config`, and without it `git push` can fail.
 5. In Xcode > Settings > Behaviors, set the "Run" script of the behavior that opens the terminal to [xcode/behaviors/open-terminal.sh](xcode/behaviors/open-terminal.sh).
