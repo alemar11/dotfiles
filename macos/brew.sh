@@ -24,9 +24,7 @@ eval "$("$BREW_BIN" shellenv)"
 echo "🍺 Updating homebrew..."
 brew update
 
-echo "🔗 Adding alemar11/tap..."
-brew tap alemar11/tap
-
+# Trust the whole personal tap; installing a fully qualified formula adds it automatically.
 echo "🔐 Trusting alemar11/tap..."
 brew trust alemar11/tap
 
